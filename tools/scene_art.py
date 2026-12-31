@@ -24,7 +24,7 @@ with sync_playwright() as p:
     src = open(os.path.join(APP, 'beijing.js'), encoding='utf8').read().replace('window.BEIJING={', 'window.BJALL={tezgah:tezgah,kus:kus,sogut:sogut,kafes:kafes,bi:bisikletli,sk:skuter,sl:samlun,k1:k1,YRM:YRM};window.BEIJING={')
     pg.route('**/beijing.js*', lambda r: r.fulfill(body=src, content_type='text/javascript; charset=utf-8'))
     pg.goto(f'http://127.0.0.1:{srv.server_port}/'); pg.wait_for_function('window.BEIJING&&window.MANZARA'); pg.wait_for_timeout(1500)
-    pg.add_script_tag(path=os.path.join(ROOT, 'tools/scene_art.js'))
+    for f in ('data/cities.js', 'data/map.js', 'geo.js', 'tools/props_art.js', 'tools/scene_art.js'): pg.add_script_tag(path=os.path.join(ROOT, f))
     pg.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{animation:none!important;transition:none!important}html,body{background:transparent!important;overflow:visible!important}#Z{position:fixed;left:0;top:0;line-height:0}#Z svg{display:block}</style>');document.body.innerHTML='<div id=Z></div>'")
     # 앱의 다른 그림이 움직이며 끼어들지 않게 멈춤
     pg.evaluate('for(let i=0;i<99999;i++){clearInterval(i);clearTimeout(i)}')

@@ -1,6 +1,6 @@
 # 덩이의 중국 한 바퀴
 
-씨앗 덩이가 왕 할머니의 여행 지도를 들고 중국 12개 도시를 도는 이야기. 도시마다 여행 회화를 덩어리로 익히고 퀴즈로 도장을 모아요. 덩이 중국어 앱에 들어가기 전 따로 여는 링크예요.
+씨앗 덩이가 왕 할머니의 여행 지도를 들고 중국 여러 도시를 도는 이야기. 도시마다 여행 회화를 덩어리로 익히고 퀴즈로 도장을 모아요. 덩이 중국어 앱에 들어가기 전 따로 여는 링크예요.
 
 주소: https://jindam1799.github.io/deongi_chinese_ko_culture/
 
@@ -14,14 +14,25 @@
 | --- | --- |
 | 회화·짝꿍어휘·어법·내 문장 | `data/cities.js` |
 | 도시별 이야기와 움직임 | `data/story.js` (움직임 도구는 `stage.js`) |
-| 풍경·건물·사람·소품 그림 | `tools/scene_art.js` → `python3 tools/scene_art.py <덩이 중국어 앱 폴더> [이름…]` → `art/` |
-| 지도 | `mapview.js`, `data/map.js` (Natural Earth 1:50m, 퍼블릭 도메인) |
+| 풍경·건물·사람 / 소품·탈것 그림 | `tools/scene_art.js` / `tools/props_art.js` → `python3 tools/scene_art.py <덩이 중국어 앱 폴더> [이름…]` → `art/` |
+| 지도 | `mapview.js`, `geo.js`(위도·경도 → 자리와 거리), `data/map.js` (Natural Earth 1:50m, 퍼블릭 도메인) |
 | 음성·앱 주소 | `config.js` |
 
 고친 뒤에는 `index.html`의 `?v=`를 올려요.
 
+## 도시를 더할 때
+도시 수는 코드 어디에도 적혀 있지 않아요. 지도 자리, 거리, 도장첩, 마지막 이야기가 저절로 맞춰져요.
+1. `data/cities.js` 끝에 도시를 하나 더해요. 앞 도시와 같은 모양이고 `lon`, `lat`이 꼭 필요해요. `voice:"f"`면 그 도시 사람이 여자 목소리, 없으면 남자 목소리예요.
+2. 그림이 아직 없으면 `art:"guilin"`처럼 다른 도시 이름을 적어 빌려 써요. 그림이 생기면 `tools/scene_art.js`의 풍경 `S`, 지도 그림 `I`, 사람 `NP`에 같은 이름으로 더하고 구운 뒤 `art` 줄을 지워요.
+3. `data/story.js`에 이야기를 더해요. 없으면 짧은 기본 이야기가 나와요.
+4. 지도 그림 자리는 저절로 정해져요. 옮기고 싶으면 `map:{i:[x,y,크기],l:"l"}`(이름표 l 왼쪽, r 오른쪽, b 아래)을 적어요.
+5. `node tools/ses_list.js`로 녹음 목록을 새로 뽑고 아래 음성 명령을 실행해요.
+
+## 화면 규칙
+어느 화면도 스크롤하지 않아요. 넘치는 내용은 `.fitb`가 글자를 조금 줄이고, 목록은 `pager`가 쪽으로 나눠요.
+
 ## 중국어 음성
-`audio/own` → 덩이 중국어 앱·공용 음성 → 휴대폰 목소리 차례로 찾아요. 아직 녹음이 없는 문장은 `tools/ses_ek.json`에 있고, 맥에서 채워요.
+Azure 세 목소리를 써요. 덩이와 낱말은 샤오샤오, 여자와 왕 할머니는 샤오이, 남자는 윈시. `audio/own` → 덩이 중국어 앱·공용 음성 → 휴대폰 목소리 차례로 찾아요. 앱이 쓰는 문장은 모두 `tools/ses_ek.json`에 있고, 맥에서 채워요. 키는 터미널에만 넣어요.
 
 `curl -fsSL https://raw.githubusercontent.com/Jindam1799/deongi_chinese_ko_culture/main/tools/ses_mac.py -o /tmp/deongi_culture.py && python3 /tmp/deongi_culture.py`
 

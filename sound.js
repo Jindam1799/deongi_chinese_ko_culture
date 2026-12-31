@@ -1,6 +1,6 @@
 /* © 2026 JINDAM LANGUAGE LAB (WONJU) · 중국어 소리
  * 차례: ① audio/own (이 앱에 새로 채운 음성) ② 덩이 중국어 앱·공용 음성(data/voice.js 에 적힌 문장) ③ 기기 목소리
- * 덩이·낱말은 xiaoxiao, 도시 사람은 yunxi */
+ * 덩이·낱말은 xiaoxiao, 여자와 왕 할머니는 xiaoyi, 남자는 yunxi */
 (function(){
 var CFG=window.CULTURE_CONFIG,IX={},cache=new Map(),AU=new Audio(),token=0,url='';AU.preload='auto';
 function bucket(t){var x=2166136261;for(var i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;return((x^(x>>>8)^(x>>>16)^(x>>>24))&255).toString(16).padStart(2,'0')}
@@ -13,12 +13,12 @@ function own(v,t){return json('audio/own/index.json').then(function(){return pac
 function find(v,t){var k=v+t;if(!cache.has(k)){var w=window.VOICED[t],q=own(v,t).catch(function(){if(!w||CFG.offline)throw 0;return w==='s'?shared(v,t):pack(CFG.voiceApp+'/'+w,v,t)});cache.set(k,q);q.catch(function(){cache.delete(k)})}return cache.get(k)}
 var voices=[];function load(){try{voices=speechSynthesis.getVoices().filter(function(v){return/^(zh|cmn)/i.test(v.lang)&&!/HK|TW|yue/i.test(v.lang)})}catch(e){}}load();try{speechSynthesis.onvoiceschanged=load}catch(e){}
 function male(v){return/yunxi|yunyang|yunjian|kangkang|li-?mu|云/i.test(v.name)}
-function device(t,npc,end){try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';var m=voices.find(male),f=voices.find(function(v){return!male(v)&&v.localService})||voices.find(function(v){return!male(v)})||voices[0],v=npc?(m||f):f;if(v)u.voice=v;u.pitch=npc&&!(m&&v===m)?.72:1.08;u.rate=(window.RATE||1)*.92;u.onend=u.onerror=end;window.__u=u;speechSynthesis.speak(u)}catch(e){end()}}
+function device(t,vo,end){var npc=vo==='yunxi';try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';var m=voices.find(male),f=voices.find(function(v){return!male(v)&&v.localService})||voices.find(function(v){return!male(v)})||voices[0],v=npc?(m||f):f;if(v)u.voice=v;u.pitch=npc&&!(m&&v===m)?.72:vo==='xiaoyi'?.94:1.08;u.rate=(window.RATE||1)*.92;u.onend=u.onerror=end;window.__u=u;speechSynthesis.speak(u)}catch(e){end()}}
 var cur=null;
 function stop(){token++;AU.pause();try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}if(cur)cur.classList.remove('on');cur=null}
-window.SAY=function(text,o){o=o||{};var t=String(text).replace(/^…+\s*|…+$/g,'').trim();stop();var me=token,v=o.npc?'yunxi':'xiaoxiao',done=false,played=false;if(o.btn){cur=o.btn;cur.classList.add('on')}
+window.SAY=function(text,o){o=o||{};var t=String(text).replace(/^…+\s*|…+$/g,'').trim();stop();var me=token,v=o.npc||'xiaoxiao',done=false,played=false;if(o.btn){cur=o.btn;cur.classList.add('on')}
  return new Promise(function(ok){function end(){if(done)return;done=true;clearTimeout(cap);clearTimeout(late);if(me===token&&cur){cur.classList.remove('on');cur=null}ok(me===token)}
-  function dev(){if(me!==token)return end();played=true;device(t,o.npc,end)}
+  function dev(){if(me!==token)return end();played=true;device(t,v,end)}
   var cap=setTimeout(end,2500+t.length*520/(window.RATE||1)),late=setTimeout(function(){if(!played)dev()},1500);
   find(v,t).then(function(b){clearTimeout(late);if(me!==token||played)return;played=true;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);AU.src=url;AU.playbackRate=window.RATE||1;AU.onended=end;AU.onerror=dev;AU.play().catch(dev)},function(){clearTimeout(late);if(!played)dev()})})};
 SAY.stop=stop;

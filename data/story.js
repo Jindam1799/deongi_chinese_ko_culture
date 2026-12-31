@@ -10,14 +10,14 @@ window.STORY={
 intro:{at:'home',npc:'u',a:[
  ['n','북경에 온 지 어느덧 한참. 오늘 덩이는 빨간 리본을 준 <b>왕 할머니</b> 댁에 놀러 왔어요.',0,function(s){s.fx('petal').cam(500,560,1.25,0).wide(2600);come(s,440)}],
  ['u','덩이 왔구나! 마침 보여 줄 게 있었단다.',0,function(s){meet(s);s.after(1300,function(){s.anim('p','a-nod',900);s.emo('d','♪')})}],
- ['n','할머니가 꺼낸 것은 젊을 때 그린 <b>여행 지도</b>. 열두 도시가 점으로 찍혀 있는데, 도장 자리는 모두 비어 있었어요.',0,function(s){s.add('map','map',560,640,.2,{o:0,z:900});s.to('map',{x:500,y:470,s:1.5,o:1},900);s.anim('map','a-float');s.cam(500,520,1.3,1300)}],
+ ['n','할머니가 꺼낸 것은 젊을 때 그린 <b>여행 지도</b>. 가 보고 싶던 도시마다 점이 찍혀 있는데, 도장은 하나도 없었어요.',0,function(s){s.add('map','map',560,640,.2,{o:0,z:900});s.to('map',{x:500,y:470,s:1.5,o:1},900);s.anim('map','a-float');s.cam(500,520,1.3,1300)}],
  ['u','가 보고 싶은 데는 많았는데, 이제 먼 길은 힘들구나. 덩이가 대신 다녀와서 <b>이야기</b>를 들려주겠니?',0,function(s){s.wide();s.emo('p','…');s.anim('d','a-tilt',1200)}],
  ['d','좋아요! 도시마다 <b>도장 하나, 덩어리 하나</b>씩 담아 올게요!',0,function(s){jump(s);s.after(500,function(){jump(s);s.to('map',{x:452,y:672,s:.3},800)});s.emo('d','!')}],
  ['u','말은 덩어리로 꺼내면 된단다. 틀려도 괜찮아. 길에서 또 만나면 되지.',['慢慢来！','Mànmàn lái!'],function(s){s.del('map');s.anim('p','a-wave');s.fx('spark')}]]},
 outro:{at:'home',npc:'u',a:[
- ['n','열두 도시를 모두 돌고, 덩이가 다시 왕 할머니 댁 문을 두드렸어요.',0,function(s){s.tint('#ff8a4a',.16);s.cam(500,560,1.3,0).wide(2400);come(s,450)}],
- ['d','할머니, 저 왔어요! 도장 <b>열두 개</b> 다 모았어요!',0,function(s){meet(s);jump(s);s.emo('p','!');s.fx('petal')}],
- ['u','어머나, 지도가 빨간 도장으로 가득하구나. 구이린엔 정말 비가 왔니?',0,function(s){s.add('map','map',450,672,.3,{o:0,z:900});s.to('map',{x:500,y:480,s:1.5,o:1},900);s.anim('map','a-float');s.cam(500,520,1.25)}],
+ ['n','지도 속 도시를 모두 돌고, 덩이가 다시 왕 할머니 댁 문을 두드렸어요.',0,function(s){s.tint('#ff8a4a',.16);s.cam(500,560,1.3,0).wide(2400);come(s,450)}],
+ ['d','할머니, 저 왔어요! 지도에 <b>도장</b>을 다 채웠어요!',0,function(s){meet(s);jump(s);s.emo('p','!');s.fx('petal')}],
+ ['u','어머나, 지도가 빨간 도장으로 가득하구나. 구이린엔 정말 비가 왔니?',0,function(s){s.add('map','map2',450,672,.3,{o:0,z:900});s.to('map',{x:500,y:480,s:1.5,o:1},900);s.anim('map','a-float');s.cam(500,520,1.25)}],
  ['d','네! 비가 왔지만, 풍경은 더 아름다웠어요.',['虽然下雨了，但是风景更美！','Suīrán xià yǔ le, dànshì fēngjǐng gèng měi!'],function(s){s.wide();jump(s)}],
  ['n','덩이는 밤이 깊도록 이야기했어요. 할머니는 눈을 감고, 덩이의 말을 따라 지도를 한 바퀴 돌았답니다.',0,function(s){s.tint('#1a1f5a',.5,2200);s.fx('light');s.to('map',{y:430,s:1.7},1600)}],
  ['u','고맙다, 덩이야. 네 덕분에 나도 다녀온 것 같구나.',['谢谢你，我好像也去了一趟！','Xièxie nǐ, wǒ hǎoxiàng yě qùle yí tàng!'],function(s){s.emo('p','♥');s.after(700,function(){s.emo('d','♥')});s.walk('d',520,708,900)}],
@@ -28,13 +28,13 @@ guilin:{ride:'train',who:'매표원',go:'첫 도시는 남쪽! 산과 강이 그
  ['n','붓으로 세운 듯한 봉우리가 안개 속에 겹겹이 서 있었어요. 여기는 <b>리강</b>이에요.',0,function(s){s.to('d',{x:760,y:742},0);s.cam(500,330,1.55,0).wide(4200);s.add('raft','raft',330,650,.62);s.to('raft',{x:470},9000,'linear');s.anim('raft','a-sway');s.add('bird','egret',290,420,.8);s.to('bird',{x:760,y:300},7000,'linear');s.anim('bird','a-flap')}],
  ['d','어디서 본 풍경인데… 아! 이 그림이랑 똑같아요!',0,function(s){s.to('d',{x:700,y:742},10);s.walk('d',622,738,1300);s.add('bill','bill',560,620,.2,{o:0,z:900});s.after(900,function(){s.to('bill',{x:500,y:420,s:1.5,o:1},700);s.anim('bill','a-float');s.emo('d','!')})}],
  ['n','싱핑 근처 풍경은 중국 <b>20위안 지폐</b> 뒷면에도 그려져 있어요.',0,function(s){s.cam(500,470,1.35);s.to('bill',{y:380,s:1.7},900)}],
- ['n','그때, 후두둑! <b>비</b>가 내리기 시작했어요.',0,function(s){s.del('bill');s.wide(900);s.fx('rain').tint('#4a6a80',.22);s.anim('d','a-shiver',1600);s.emo('d','땀')}],
+ ['n','그때, 후두둑! <b>비</b>가 내리기 시작했어요.',0,function(s){s.del('bill');s.wide(900);s.fx('rain').tint('#4a6a80',.22).pop('후두둑!',500,470);s.anim('d','a-shiver',1600);s.emo('d','땀')}],
  ['d','힝, 비가 오네요. 뗏목은 다음에 탈까요…',0,function(s){s.anim('d','a-droop')}],
  ['p','잠깐만요! 비 오는 날 산수가 얼마나 예쁜데요. 표 사러 오셨지요?',0,function(s){s.anim('d','');s.to('p',{o:1,x:735},10);s.walk('p',680,734,900);s.emo('d','?')}],
  ['n','뗏목을 타려면 표부터 사야 해요. 덩어리를 몇 개 챙겨서 말해 봐요!',0,function(s){s.anim('p','a-wave');jump(s)}]],
  z:[
  ['p','표 여기 있어요! 열 시에 출발합니다.',['十点开船！','Shí diǎn kāi chuán!'],function(s){s.fx('rain').tint('#4a6a80',.18);s.to('d',{x:622,y:738},10);s.to('p',{x:680,y:734,o:1},10);s.add('raft','raft',330,690,1.05);s.to('raft',{x:480},2200);s.anim('raft','a-sway')}],
- ['n','덩이는 뗏목에 폴짝 올라탔어요. 빗방울이 강물에 동그라미를 그렸지요.',0,function(s){s.to('p',{o:0},400);s.anim('d','a-jump',700);s.to('d',{x:438,y:678,z:680},700);s.after(800,function(){s.to('raft',{x:640,y:660,s:.85},7000,'linear');s.to('d',{x:606,y:650,s:.85},7000,'linear');s.anim('d','a-sway')})}],
+ ['n','덩이는 뗏목에 폴짝 올라탔어요. 빗방울이 강물에 동그라미를 그렸지요.',0,function(s){s.to('p',{o:0},400);s.anim('d','a-jump',700);s.to('d',{x:440,y:684,z:950},700);s.after(800,function(){s.to('raft',{x:640,y:660,s:.85},7000,'linear');s.to('d',{x:606,y:650,s:.85},7000,'linear');s.anim('d','a-sway')})}],
  ['n','안개가 걷히자, 비에 씻긴 봉우리가 초록으로 빛났어요.',0,function(s){s.fx('rain',false).fx('spark').tint('#ffe9a0',.16);s.cam(500,400,1.35,2600);s.add('bird','egret',300,380,.9);s.to('bird',{x:740,y:240},6000,'linear');s.anim('bird','a-flap')}],
  ['d','비가 왔지만, 풍경은 더 아름다워요!',['虽然下雨了，但是风景更美了！','Suīrán xià yǔ le, dànshì fēngjǐng gèng měi le!'],function(s){s.wide();s.emo('d','♥');s.anim('d','a-jump',700)}]],
  bye:'할머니, 비가 왔지만 풍경은 더 아름다웠어요!',next:'뱃사공 아저씨가 그랬어요. "북쪽 장자제엔 하늘에 뜬 산이 있지!"'},
@@ -52,7 +52,7 @@ zhangjiajie:{ride:'train',who:'관광객',go:'구이린에서 북쪽으로! 돌�
  ['n','한 시간을 기다려, 드디어 덩이 차례! 엘리베이터가 쑥 올라가요.',0,function(s){s.to('d',{x:420},10);s.add('cab','cabin',355,590,1.05,{z:3});s.to('d',{x:360,s:.4,o:0},900);s.after(900,function(){s.to('cab',{y:332},2600,'ease-in');s.cam(420,380,1.7,1800)})}],
  ['d','나왔다! 산이 구름 위에 떠 있어요!',['一出电梯，就看到了很多山峰。','Yì chū diàntī, jiù kàndàole hěn duō shānfēng.'],function(s){s.to('d',{x:372,y:500,s:.62,o:1,z:4},10);s.cam(500,400,1.5,1500);s.emo('d','!');s.fx('light')}],
  ['n','한 걸음, 또 한 걸음. 덩이가 유리 다리를 건너기 시작했어요.',0,function(s){s.cam(500,470,1.8,1400);s.to('d',{x:500,y:514},3000,'linear');s.anim('d','a-shiver')}],
- ['n','바람이 휭! 다리가 흔들흔들. 그래도 덩이는 멈추지 않았어요.',0,function(s){s.anim('d','a-tilt');s.to('d',{x:640,y:498},3000,'linear');s.fx('leaf')}],
+ ['n','바람이 휭! 다리가 흔들흔들. 그래도 덩이는 멈추지 않았어요.',0,function(s){s.anim('d','a-tilt');s.to('d',{x:640,y:498},3000,'linear');s.fx('leaf').pop('휭!',430,420)}],
  ['d','다리에 오르자마자 힘이 풀렸는데… 건넜다!',['一上玻璃桥，腿就软了！','Yí shàng bōlíqiáo, tuǐ jiù ruǎn le!'],function(s){s.wide();s.fx('leaf',false).fx('spark');s.anim('d','a-jump',700);s.emo('d','♪')}]],
  bye:'할머니, 유리 다리에 올라서자마자 다리가 풀렸어요!',next:'높은 곳이 조금 덜 무서워졌어요. 이번엔 진짜 설산이에요!'},
 
@@ -83,8 +83,8 @@ harbin:{ride:'plane',who:'아이스크림 사장님',go:'남서쪽에서 북동�
  z:[
  ['p','우유 맛 하나 나왔습니다!',0,function(s){s.fx('snow');s.to('d',{x:440,y:712},10);s.to('p',{x:590,y:716,o:1},10);s.add('ic','ice',560,660,.8,{z:900});s.to('ic',{x:478,y:690},900)}],
  ['d','앙! …어? 차가운데 맛있어요. 하나 더 먹고 싶어요!',['越冷越想吃冰棍！','Yuè lěng yuè xiǎng chī bīnggùn!'],function(s){s.anim('d','a-jump',700);s.after(700,function(){s.to('ic',{s:.2,o:0},400);s.emo('d','♥')})}],
- ['n','오후 4시 반, 해가 지자… 하나, 둘, 셋!',0,function(s){s.to('p',{o:0},400);s.tint('#050a30',.62,1200);s.cam(570,430,1.45,2000)}],
- ['n','얼음 성에 <b>오색 불빛</b>이 켜졌어요! 날이 어두울수록 더 예뻐요.',0,function(s){s.sfx('stamp');s.tint('#7a5aff',.12,600);s.fx('light').fx('burst');s.anim('d','a-jump',700)}]],
+ ['n','오후 4시 반, 해가 지자… 하나, 둘, 셋!',0,function(s){s.to('p',{o:0},400);s.tint('#050a30',.62,1200);s.cam(540,430,1.4,2000)}],
+ ['n','얼음 성에 <b>오색 불빛</b>이 켜졌어요! 날이 어두울수록 더 예뻐요.',0,function(s){s.sfx('stamp').pop('반짝!',500,520);s.tint('#7a5aff',.12,600);s.fx('light').fx('burst');s.anim('d','a-jump',700)}]],
  bye:'할머니, 여기 사람들은 추울수록 아이스크림이 더 먹고 싶대요!',next:'고속열차를 타면 북경이에요. 할머니께 잠깐 들를 수 있겠어요!'},
 
 beijing:{ride:'train',who:'고궁 직원',go:'할머니 댁 가까이로! 황제가 살던 궁궐, <b>베이징 고궁</b>으로 가요.',
@@ -96,7 +96,7 @@ beijing:{ride:'train',who:'고궁 직원',go:'할머니 댁 가까이로! 황제
  ['d','네! 여권은 여기… 어? 여기도 없고, 저기도 없고!',0,function(s){s.anim('d','a-tilt');s.after(1500,function(){s.add('ps','passport',440,600,.3,{o:0,z:900});s.to('ps',{y:560,s:1.7,o:.45},500);s.emo('d','땀')})}],
  ['n','여권을 할머니 댁에 두고 왔나 봐요. 이럴 때 꺼낼 덩어리를 챙겨요!',0,function(s){s.to('ps',{o:0},400);s.anim('d','a-shiver',900)}]],
  z:[
- ['n','덩이는 바람처럼 달려 할머니 댁으로! 슈웅!',0,function(s){s.to('p',{x:600,o:1},10);s.to('d',{x:440},10);s.after(300,function(){s.walk('d',230,705,900)});s.emo('p','?')}],
+ ['n','덩이는 바람처럼 달려 할머니 댁으로! 슈웅!',0,function(s){s.to('p',{x:600,o:1},10);s.to('d',{x:440},10);s.after(300,function(){s.walk('d',230,705,900).pop('슈웅!',400,560)});s.emo('p','?')}],
  ['d','헉헉… 여, 여권 가져왔어요!',0,function(s){s.walk('d',460,705,900);s.add('ps','passport',480,670,1,{o:0,z:900});s.after(900,function(){s.to('ps',{y:560,s:1.8,o:1},600);s.anim('ps','a-float')})}],
  ['p','확인했습니다. 천천히 관람하세요. 대략 세 시간 걸려요.',['大概要三个小时。','Dàgài yào sān ge xiǎoshí.'],function(s){s.anim('p','a-nod',900);s.after(700,function(){s.to('ps',{o:0},300);s.sfx('ok')})}],
  ['n','덩이는 돌계단을 폴짝폴짝 올라갔어요. 금빛 지붕이 눈앞에 펼쳐졌지요.',0,function(s){s.to('p',{o:0},400);s.to('d',{x:500,y:620,s:.7},2200,'linear');s.anim('d','a-walk',2200);s.cam(500,440,1.6,2400);s.after(2200,function(){s.fx('spark');s.emo('d','♪')})}]],
@@ -106,7 +106,7 @@ xian:{ride:'train',who:'박물관 직원',go:'2천 년 전으로! 병마용이 �
  a:[
  ['n','1974년, 우물을 파던 농민들이 흙으로 빚은 병사 머리를 발견했어요.',0,function(s){s.tint('#1a0f08',.7,0);s.cam(500,520,2.3,0);s.after(700,function(){s.tint('#1a0f08',.25,2600);s.cam(500,470,1.5,3800)})}],
  ['n','진시황의 무덤을 지키는 <b>병마용</b>이에요. 병사와 말이 약 8천 점, 얼굴이 모두 다르다고 알려져 있어요.',0,function(s){s.tint('#1a0f08',0,1500);s.cam(400,560,2.1,1800);s.after(2000,function(){s.cam(600,560,2.1,2600)})}],
- ['d','장군님, 궁수님, 말 탄 기병님! 여기 보세요, 찰칵!',0,function(s){s.wide(1200);come(s,440,722);s.add('bg','bag',404,724,.9,{z:721});s.add('cm','camera',474,690,1,{z:900});s.after(1500,function(){s.flash()});s.after(2100,function(){s.flash()})}],
+ ['d','장군님, 궁수님, 말 탄 기병님! 여기 보세요, 찰칵!',0,function(s){s.wide(1200);come(s,440,722);s.add('bg','bag',404,724,.9,{z:721});s.add('cm','camera',474,690,1,{z:900});s.after(1500,function(){s.flash().pop('찰칵!',560,560)});s.after(2100,function(){s.flash()})}],
  ['n','덩이가 사진에 푹 빠진 사이, 옆에 둔 가방이 슬금슬금…',0,function(s){s.after(400,function(){s.to('bg',{x:240},2600,'linear')});s.after(1500,function(){s.flash()})}],
  ['d','어? 어어? 내 가방! 여권도 그 안에 있는데!',0,function(s){s.del('bg');s.del('cm');s.anim('d','a-shiver');s.emo('d','!');s.cam(440,660,1.7,900)}],
  ['p','무슨 일이세요? 천천히 말해 보세요.',0,function(s){s.wide(900);meet(s,580,728);s.anim('d','a-droop')}],
@@ -114,7 +114,7 @@ xian:{ride:'train',who:'박물관 직원',go:'2천 년 전으로! 병마용이 �
  z:[
  ['p','검은색 가방… 잠시만요. 혹시 이거예요?',['你看，是这个吗？','Nǐ kàn, shì zhège ma?'],function(s){s.to('d',{x:430,y:722},10);s.to('p',{x:580,y:728,o:1},10);s.add('bg','bag',560,700,.5,{o:0,z:900});s.after(900,function(){s.to('bg',{x:505,y:640,s:1.7,o:1},700);s.anim('bg','a-float')})}],
  ['d','맞아요, 바로 이거예요! 어디 있었어요?',0,function(s){s.anim('d','a-jump',700);s.emo('d','!');s.fx('spark')}],
- ['p','한 관광객이 주워서 맡겨 주셨어요. 앞으로는 조심하세요!',['刚才被一个游客捡到了。','Gāngcái bèi yí ge yóukè jiǎndào le.'],function(s){s.to('bg',{x:404,y:724,s:.9,z:721},900);s.anim('p','a-nod',900)}],
+ ['p','한 관광객이 주워서 맡겨 주셨어요. 앞으로는 조심하세요!',['刚才被一个游客捡到了。','Gāngcái bèi yí ge yóukè jiǎndào le.'],function(s){s.to('bg',{x:364,y:726,s:.8,z:721},900);s.anim('p','a-nod',900)}],
  ['n','덩이는 병사들에게 꾸벅 인사했어요. 그런데… 방금 장군님이 웃은 것 같지 않아요?',0,function(s){s.to('p',{o:0},400);s.anim('d','a-nod',900);s.after(900,function(){s.cam(420,590,2.3,1800)});s.after(2700,function(){s.fx('light')})}]],
  bye:'할머니, 병마용은 농민들이 발견한 거래요!',next:'가방을 찾고 나니 배가 꼬르륵. 맛있는 도시, 광저우로 가요!'},
 
@@ -129,7 +129,7 @@ guangzhou:{ride:'train',who:'찻집 종업원',go:'남쪽 끝 따뜻한 도시�
  z:[
  ['p','보이차 먼저 나왔습니다!',['先喝茶，再吃点心！','Xiān hē chá, zài chī diǎnxin!'],function(s){s.steam('a',392,620,1.2).steam('b',592,640,1.2);s.to('d',{x:430,y:730},10);s.to('p',{x:590,y:738,o:1},10);s.add('tp','teapot',560,640,1,{z:900});s.to('tp',{x:480,y:600,r:-18,s:1.3},1000)}],
  ['n','호로록 한 모금, 새우 딤섬 하나. 호로록 한 모금, 차슈바오 하나.',0,function(s){s.to('tp',{o:0},300);[0,1,2].forEach(function(i){s.add('q'+i,'steamer',460+i*52,610-i%2*20,1.1,{z:900});s.after(700+i*700,function(){s.to('q'+i,{s:.1,x:430,y:700,o:0},450);s.anim('d','a-jump',500)})})}],
- ['d','배가 동글동글해졌어요. 원래도 동글동글하지만요!',0,function(s){s.to('d',{s:1.35},600);s.emo('d','♪')}],
+ ['d','배가 동글동글해졌어요. 원래도 동글동글하지만요!',0,function(s){s.pop('빵빵!',520,560);s.to('d',{s:1.35},600);s.emo('d','♪')}],
  ['p','남은 건 포장해 드릴게요. 또 오세요!',['马上帮您打包！','Mǎshàng bāng nín dǎbāo!'],function(s){s.anim('p','a-nod',900);s.add('bx','box',560,650,.5,{z:900});s.to('bx',{x:480,y:690,s:.9},900);s.after(900,function(){s.to('d',{s:1},700);s.emo('d','♥')})}]],
  bye:'할머니, 먼저 차를 마시고 그다음에 딤섬을 먹었어요!',next:'바로 옆 도시는 하루가 다르게 자란대요. 선전이에요!'},
 
@@ -159,7 +159,7 @@ yiwu:{ride:'train',who:'가게 사장님',go:'선물 사러! 세계의 시장 <b
  ['n','도매시장에서는 <b>흥정</b>이 기본이에요. 진짜 깎고 싶은 표정으로, 툭!',0,function(s){s.cam(500,640,1.5,1200);s.after(1200,function(){jump(s)})}]],
  z:[
  ['d','사장님, 좀 싸게 해 주세요!',['老板，能便宜一点儿吗？','Lǎobǎn, néng piányi yìdiǎnr ma?'],function(s){s.to('d',{x:430},10);s.to('p',{x:610,y:716,o:1},10);s.add('tr','tree',520,690,1);s.anim('d','a-jump',700);s.after(900,function(){s.emo('p','…')})}],
- ['p','허허, 졌다 졌어! 28위안에 가져가요.',0,function(s){s.emo('p','!');s.anim('p','a-nod',900);s.sfx('ok');s.anim('tr','a-jump',700);s.fx('spark')}],
+ ['p','허허, 졌다 졌어! 28위안에 가져가요.',0,function(s){s.pop('28!',520,540);s.emo('p','!');s.anim('p','a-nod',900);s.sfx('ok');s.anim('tr','a-jump',700);s.fx('spark')}],
  ['n','트리는 상자에 쏙! 손수레를 타고 할머니 댁으로 출발해요.',0,function(s){s.to('tr',{s:.2,o:0},500);s.add('bx','box',520,690,.2,{z:700});s.after(400,function(){s.to('bx',{s:1.1},400)});s.after(1000,function(){s.add('ct','cart',800,740,1);s.to('ct',{x:560},900)});s.after(2000,function(){s.to('bx',{o:0},200);s.to('ct',{x:180},2400,'ease-in')})}],
  ['d','할머니, 며칠만 기다리세요!',0,function(s){s.anim('d','a-wave');s.emo('d','♥');s.fx('light')}]],
  bye:'할머니, "좀 싸게 해 주세요!"가 통했어요!',next:'선물은 부치고 가볍게 출발! 밤이 예쁜 상하이로 가요.'},
@@ -170,7 +170,7 @@ shanghai:{ride:'train',who:'호텔 프런트',go:'밤이 빛나는 도시, <b>�
  ['n','공원 한쪽에는 우산이 줄지어 있어요. 부모님들이 자녀 소개를 붙이고 짝을 찾는 <b>맞선 코너</b>래요.',0,function(s){come(s,500,732);s.cam(400,730,1.7,1800)}],
  ['d','남, 30세… 여, 28세… 덩이, 씨앗! 저도 붙여 볼까요?',0,function(s){s.emo('d','?');s.after(900,function(){s.anim('d','a-jump',700)})}],
  ['p','손님, 여기 계셨군요. 야경은 밤 10시쯤 꺼지니 서두르세요!',0,function(s){s.wide(1100);meet(s,600,740);s.emo('d','!')}],
- ['n','그때 하늘이 우르릉. 일기예보에서 <b>오늘 밤 비</b>가 온대요.',0,function(s){s.tint('#0a0f30',.4,900);s.after(700,function(){s.flash()});s.anim('d','a-shiver',1500)}],
+ ['n','그때 하늘이 우르릉. 일기예보에서 <b>오늘 밤 비</b>가 온대요.',0,function(s){s.tint('#0a0f30',.4,900);s.after(700,function(){s.flash().pop('우르릉!',520,430)});s.anim('d','a-shiver',1500)}],
  ['n','비가 오면? 안 오면? <b>만약</b>을 말하는 덩어리를 챙겨요!',0,function(s){s.tint('#0a0f30',.15,900);jump(s)}]],
  z:[
  ['p','비가 오면 우산을 챙기세요. 빌려 드릴게요!',['如果下雨，您就带把伞。','Rúguǒ xià yǔ, nín jiù dài bǎ sǎn.'],function(s){s.fx('light');s.to('d',{x:450,y:732},10);s.to('p',{x:600,y:740,o:1},10);s.add('um','umbrella',590,690,.7,{z:900});s.after(500,function(){s.to('um',{x:452,y:688,s:1},800)})}],
@@ -185,28 +185,28 @@ lanzhou:{ride:'plane',who:'국숫집 사부님',go:'동쪽 바다에서 황하�
  ['d','꼬르륵… 이 맛있는 냄새는 뭐지요?',0,function(s){come(s,450,738);s.emo('d','?');s.cam(400,600,1.5,1500)}],
  ['n','<b>란저우 소고기 국수</b>예요. 면 굵기를 고를 수 있어요. 아주 가는 마오시, 보통 얼시, 넓적한 콴!',0,function(s){s.cam(500,370,1.9,1500)}],
  ['p','허허, 말만 해요. 몇 초면 뽑아 드리지!',0,function(s){s.wide(1000);meet(s,590,746);s.add('nd','noodle',520,540,.3,{o:0,z:900});s.after(1200,function(){s.to('nd',{s:1.1,o:1,y:500},300);s.anim('nd','a-stretch')})}],
- ['d','우아, 하나가 둘, 둘이 넷, 넷이 여덟!',0,function(s){s.to('nd',{s:1.8},900);s.anim('d','a-jump',700);s.emo('d','!')}],
+ ['d','우아, 하나가 둘, 둘이 넷, 넷이 여덟!',0,function(s){s.to('nd',{s:1.8},900).pop('쭈욱!',500,390);s.anim('d','a-jump',700);s.emo('d','!')}],
  ['n','무엇을 넣고 무엇을 뺄지도 말할 수 있어요. 얼른 주문해 봐요!',0,function(s){s.to('nd',{o:0},300);jump(s)}]],
  z:[
  ['p','자, 다 뽑았다! 보통 굵기 소고기 국수요!',['你看，我把面拉好了！','Nǐ kàn, wǒ bǎ miàn lā hǎo le!'],function(s){s.steam('a',338,560,1.4);s.to('d',{x:430,y:738},10);s.to('p',{x:590,y:746,o:1},10);s.add('bw','bowl',590,660,.5,{z:900});s.to('bw',{x:500,y:650,s:1.5},900)}],
  ['n','맑은 국물, 하얀 무, 빨간 고추기름, 초록 고수, 노란 면. 다섯 색이 한 그릇에!',0,function(s){s.cam(500,640,1.7,1300);s.fx('spark')}],
- ['n','후루룩, 후루루룩! 덩이보다 큰 그릇이 점점 비어 가요.',0,function(s){s.wide(900);s.anim('d','a-shiver');s.to('bw',{s:1.1,x:478,y:700},1200)}],
+ ['n','후루룩, 후루루룩! 덩이보다 큰 그릇이 점점 비어 가요.',0,function(s){s.wide(900);s.anim('d','a-shiver').pop('후루룩!',560,560);s.to('bw',{s:1.1,x:478,y:700},1200)}],
  ['d','국물까지 다 마셨어요!',['我把汤都喝完了！','Wǒ bǎ tāng dōu hēwán le!'],function(s){s.anim('d','a-jump',700);s.to('bw',{r:160,y:600,o:0},900);s.to('d',{s:1.25},400);s.emo('d','♥');s.emo('p','♪')}]],
  bye:'할머니, 국물까지 다 마셨어요!',next:'든든하게 먹었으니 비단길을 따라 서쪽 끝까지!'},
 
 kashi:{ride:'camel',who:'가이드',go:'옛 비단길을 따라, 중국 서쪽 끝 <b>카슈가르</b>로 가요. 낙타야, 부탁해!',
  a:[
  ['n','터벅터벅, 낙타를 타고 드디어 도착! 노을빛 <b>카슈가르 고성</b>이에요.',0,function(s){s.cam(500,360,1.5,0).wide(3600);s.add('cl','camel',250,738,1.05);s.to('cl',{x:360},2600,'linear');s.anim('cl','a-walk',2600);s.to('d',{x:252,y:664,z:739},10);s.to('d',{x:362},2600,'linear')}],
- ['d','고마워, 낙타야! 영차, 폴짝!',0,function(s){s.anim('d','a-jump',700);s.to('d',{x:460,y:705,z:705},700);s.after(900,function(){s.to('cl',{x:335},1200);s.emo('cl','♪')})}],
+ ['d','고마워, 낙타야! 영차, 폴짝!',0,function(s){s.pop('폴짝!',470,560);s.anim('d','a-jump',700);s.to('d',{x:460,y:705,z:705},700);s.after(900,function(){s.to('cl',{x:335},1200);s.emo('cl','♪')})}],
  ['d','어? 벌써 저녁 8시인데 왜 이렇게 환해요? 시계가 고장 났나 봐요!',0,function(s){s.add('ck','clock',500,560,.3,{o:0,z:900});s.to('ck',{y:520,s:1.5,o:1},700);s.anim('ck','a-tilt');s.emo('d','?')}],
  ['p','하하, 고장이 아니에요. 중국은 넓지만 모두 <b>베이징 시간</b> 하나를 쓰거든요.',0,function(s){meet(s);s.to('ck',{x:440,y:470,s:1.1},700);s.anim('ck','')}],
  ['n','그래서 서쪽 끝인 이곳은 여름에 <b>밤 10시쯤</b> 해가 져요. 2시간 늦은 <b>신장 시간</b>으로 사는 사람도 많아요.',0,function(s){s.add('c2','clock6',560,470,1.1,{z:900,o:0});s.to('c2',{o:1},500);s.cam(500,480,1.4,1500)}],
- ['n','약속할 땐 어느 시간인지 꼭 확인! 마지막 도시의 덩어리를 챙겨요.',0,function(s){s.to('ck',{o:0},300);s.to('c2',{o:0},300);s.wide(1000);jump(s)}]],
+ ['n','약속할 땐 어느 시간인지 꼭 확인! 이제 이 도시의 덩어리를 챙겨요.',0,function(s){s.to('ck',{o:0},300);s.to('c2',{o:0},300);s.wide(1000);jump(s)}]],
  z:[
  ['p','베이징 시간 여섯 시 맞지요? 자, 일몰 보러 가요!',0,function(s){s.to('d',{x:440},10);s.to('p',{x:585,o:1},10);s.anim('p','a-wave');s.emo('d','!')}],
  ['n','해가 천천히, 아주 천천히 내려갔어요. 시계는 벌써 밤 10시!',0,function(s){s.to('p',{o:0},500);s.cam(600,430,1.7,2200);s.tint('#c8301a',.28,3000);s.add('c3','clock10',560,480,.3,{o:0,z:900});s.after(1200,function(){s.to('c3',{s:1,o:1},600)})}],
  ['d','10시가 돼서야 해가 져요!',['十点太阳才下山。','Shí diǎn tàiyáng cái xiàshān.'],function(s){s.del('c3');s.tint('#2a1a5a',.5,2400);s.wide(1800);s.emo('d','♥')}],
  ['n','<b>야시장</b>에 등불이 켜지고, 갓 구운 카오바오즈 냄새가 솔솔. 밤은 이제부터예요!',0,function(s){s.fx('light');s.add('kb','dumpling',650,600,.4,{z:900});s.to('kb',{x:490,y:620,s:1.8},900);s.after(1300,function(){s.to('kb',{x:445,y:690,s:.2,o:0},500);s.anim('d','a-jump',700)})}]],
- bye:'할머니, 밤 10시가 돼서야 해가 졌어요!',next:'도장 열두 개가 모이면, 할머니 댁으로 돌아가요.'}
+ bye:'할머니, 밤 10시가 돼서야 해가 졌어요!',next:'할머니가 또 가 보고 싶다던 곳이 어디였더라?'}
 };
 })();

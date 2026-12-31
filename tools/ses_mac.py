@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """덩이의 중국 한 바퀴 음성 채우기 — 맥 터미널에서 실행.
-아직 녹음이 없는 소리(tools/ses_ek.json)를 샤오샤오(x)·윈시(y) 목소리로 만들어 audio/own 에 넣고 GitHub에 올림.
+아직 녹음이 없는 소리(tools/ses_ek.json)를 샤오샤오(x)·샤오이(i)·윈시(y) 목소리로 만들어 audio/own 에 넣고 GitHub에 올림.
 Azure 키는 이 창에서만 쓰고 어디에도 저장하지 않음. 멈춰도 같은 명령을 다시 실행하면 이어서 만듦."""
 import getpass, json, os, shutil, subprocess, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 REPO = os.environ.get('DV_REPO') or 'https://github.com/Jindam1799/deongi_chinese_ko_culture.git'
 DIR = os.path.expanduser(os.environ.get('DV_DIR') or '~/deongi_culture_voice')
-VOICES = {'xiaoxiao': 'zh-CN-XiaoxiaoNeural', 'yunxi': 'zh-CN-YunxiNeural'}
-WHO = {'x': 'xiaoxiao', 'y': 'yunxi'}
+VOICES = {'xiaoxiao': 'zh-CN-XiaoxiaoNeural', 'xiaoyi': 'zh-CN-XiaoyiNeural', 'yunxi': 'zh-CN-YunxiNeural'}
+WHO = {'x': 'xiaoxiao', 'i': 'xiaoyi', 'y': 'yunxi'}
 
 def git(*a, **k): return subprocess.run(['git', '-C', DIR, '-c', 'user.name=Jindam1799', '-c', 'user.email=Jindam1799@users.noreply.github.com', *a], **k)
 
