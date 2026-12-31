@@ -25,7 +25,7 @@ outro:{at:'home',npc:'u',a:[
 
 guilin:{ride:'train',who:'매표원',go:'첫 도시는 남쪽! 산과 강이 그림 같은 <b>구이린</b>으로 가요.',
  a:[
- ['n','붓으로 세운 듯한 봉우리가 안개 속에 겹겹이 서 있었어요. 여기는 <b>리강</b>이에요.',0,function(s){s.to('d',{x:760,y:742},0);s.cam(500,330,1.55,0).wide(4200);s.add('raft','raft',330,650,.62);s.to('raft',{x:470},9000,'linear');s.anim('raft','a-sway');s.add('bird','egret',290,420,.8);s.to('bird',{x:760,y:300},7000,'linear');s.anim('bird','a-flap')}],
+ ['n','붓으로 세운 듯한 봉우리가 안개 속에 겹겹이 서 있었어요. 여기는 <b>리강</b>이에요.',0,function(s){s.to('d',{x:760,y:742},0);s.cam(500,330,1.55,0).wide(4200);s.add('raft','raft',330,650,.62,{m:1});s.to('raft',{x:470},9000,'linear');s.anim('raft','a-sway');s.add('bird','egret',290,420,.8);s.to('bird',{x:760,y:300},7000,'linear');s.anim('bird','a-flap')}],
  ['d','어디서 본 풍경인데… 아! 이 그림이랑 똑같아요!',0,function(s){s.to('d',{x:700,y:742},10);s.walk('d',622,738,1300);s.add('bill','bill',560,620,.2,{o:0,z:900});s.after(900,function(){s.to('bill',{x:500,y:420,s:1.5,o:1},700);s.anim('bill','a-float');s.emo('d','!')})}],
  ['n','싱핑 근처 풍경은 중국 <b>20위안 지폐</b> 뒷면에도 그려져 있어요.',0,function(s){s.cam(500,470,1.35);s.to('bill',{y:380,s:1.7},900)}],
  ['n','그때, 후두둑! <b>비</b>가 내리기 시작했어요.',0,function(s){s.del('bill');s.wide(900);s.fx('rain').tint('#4a6a80',.22).pop('후두둑!',500,470);s.anim('d','a-shiver',1600);s.emo('d','땀')}],
@@ -33,7 +33,7 @@ guilin:{ride:'train',who:'매표원',go:'첫 도시는 남쪽! 산과 강이 그
  ['p','잠깐만요! 비 오는 날 산수가 얼마나 예쁜데요. 표 사러 오셨지요?',0,function(s){s.anim('d','');s.to('p',{o:1,x:735},10);s.walk('p',680,734,900);s.emo('d','?')}],
  ['n','뗏목을 타려면 표부터 사야 해요. 덩어리를 몇 개 챙겨서 말해 봐요!',0,function(s){s.anim('p','a-wave');jump(s)}]],
  z:[
- ['p','표 여기 있어요! 열 시에 출발합니다.',['十点开船！','Shí diǎn kāi chuán!'],function(s){s.fx('rain').tint('#4a6a80',.18);s.to('d',{x:622,y:738},10);s.to('p',{x:680,y:734,o:1},10);s.add('raft','raft',330,690,1.05);s.to('raft',{x:480},2200);s.anim('raft','a-sway')}],
+ ['p','표 여기 있어요! 열 시에 출발합니다.',['十点开船！','Shí diǎn kāi chuán!'],function(s){s.fx('rain').tint('#4a6a80',.18);s.to('d',{x:622,y:738},10);s.to('p',{x:680,y:734,o:1},10);s.add('raft','raft',330,690,1.05,{m:1});s.to('raft',{x:480},2200);s.anim('raft','a-sway')}],
  ['n','덩이는 뗏목에 폴짝 올라탔어요. 빗방울이 강물에 동그라미를 그렸지요.',0,function(s){s.to('p',{o:0},400);s.anim('d','a-jump',700);s.to('d',{x:440,y:684,z:950},700);s.after(800,function(){s.to('raft',{x:640,y:660,s:.85},7000,'linear');s.to('d',{x:606,y:650,s:.85},7000,'linear');s.anim('d','a-sway')})}],
  ['n','안개가 걷히자, 비에 씻긴 봉우리가 초록으로 빛났어요.',0,function(s){s.fx('rain',false).fx('spark').tint('#ffe9a0',.16);s.cam(500,400,1.35,2600);s.add('bird','egret',300,380,.9);s.to('bird',{x:740,y:240},6000,'linear');s.anim('bird','a-flap')}],
  ['d','비가 왔지만, 풍경은 더 아름다워요!',['虽然下雨了，但是风景更美了！','Suīrán xià yǔ le, dànshì fēngjǐng gèng měi le!'],function(s){s.wide();s.emo('d','♥');s.anim('d','a-jump',700)}]],
@@ -42,17 +42,17 @@ guilin:{ride:'train',who:'매표원',go:'첫 도시는 남쪽! 산과 강이 그
 zhangjiajie:{ride:'train',who:'관광객',go:'구이린에서 북쪽으로! 돌기둥 산이 솟은 <b>장자제</b>로 가요.',
  a:[
  ['n','사암 봉우리 수천 개가 기둥처럼 솟아 있어요. 영화 속 <b>떠다니는 산</b>의 모티브로도 알려졌어요.',0,function(s){s.cam(520,300,1.6,0).wide(4600);s.add('g1','gondola',300,268,.9,{z:3});s.to('g1',{x:690,y:226},9000,'linear');s.anim('g1','a-sway')}],
- ['d','우아, 저 상자가 절벽을 타고 올라가요!',0,function(s){come(s,440);s.add('cab','cabin',355,590,1,{z:3});s.after(500,function(){s.to('cab',{y:340},4200,'ease-in-out');s.cam(400,430,1.6,1600)})}],
+ ['d','우아, 저 상자가 절벽을 타고 올라가요!',0,function(s){come(s,440);s.add('cab','cabin',355,590,1,{z:3,m:1});s.after(500,function(){s.to('cab',{y:340},4200,'ease-in-out');s.cam(400,430,1.6,1600)})}],
  ['n','절벽에 붙어 300m 넘게 올라가는 <b>바이룽 엘리베이터</b>예요. 늘 줄이 길지요.',0,function(s){s.to('cab',{y:590},3600,'ease-in-out')}],
  ['n','어라? 원숭이 한 마리가 난간 위에서 덩이를 빤히 봐요.',0,function(s){s.wide(1000);s.add('mk','monkey',700,612,1,{z:610});s.to('mk',{x:520},1500,'linear');s.anim('mk','a-walk',1500);s.after(1500,function(){s.emo('mk','?');s.emo('d','!')})}],
  ['d','저기 유리 다리도 건너는 거예요? 발밑이 다 보이는데요!',0,function(s){s.to('mk',{x:300},1400);s.cam(500,470,1.7,1500);s.anim('d','a-shiver',2200);s.emo('d','땀')}],
  ['p','하하, 저도 올라서자마자 다리가 풀렸어요. 그래도 아주 안전해요.',0,function(s){s.wide();meet(s);s.after(1300,function(){s.anim('p','a-nod',900)})}],
  ['n','우선 줄부터 서야겠지요? 얼마나 기다리는지 물어봐요.',0,function(s){jump(s)}]],
  z:[
- ['n','한 시간을 기다려, 드디어 덩이 차례! 엘리베이터가 쑥 올라가요.',0,function(s){s.to('d',{x:420},10);s.add('cab','cabin',355,590,1.05,{z:3});s.to('d',{x:360,s:.4,o:0},900);s.after(900,function(){s.to('cab',{y:332},2600,'ease-in');s.cam(420,380,1.7,1800)})}],
+ ['n','한 시간을 기다려, 드디어 덩이 차례! 엘리베이터가 쑥 올라가요.',0,function(s){s.to('d',{x:420},10);s.add('cab','cabin',355,590,1.05,{z:3,m:1});s.to('d',{x:360,s:.4,o:0},900);s.after(900,function(){s.to('cab',{y:332},2600,'ease-in');s.cam(420,380,1.7,1800)})}],
  ['d','나왔다! 산이 구름 위에 떠 있어요!',['一出电梯，就看到了很多山峰。','Yì chū diàntī, jiù kàndàole hěn duō shānfēng.'],function(s){s.to('d',{x:372,y:500,s:.62,o:1,z:4},10);s.cam(500,400,1.5,1500);s.emo('d','!');s.fx('light')}],
  ['n','한 걸음, 또 한 걸음. 덩이가 유리 다리를 건너기 시작했어요.',0,function(s){s.cam(500,470,1.8,1400);s.to('d',{x:500,y:514},3000,'linear');s.anim('d','a-shiver')}],
- ['n','바람이 휭! 다리가 흔들흔들. 그래도 덩이는 멈추지 않았어요.',0,function(s){s.anim('d','a-tilt');s.to('d',{x:640,y:498},3000,'linear');s.fx('leaf').pop('휭!',430,420)}],
+ ['n','바람이 휭! 다리가 흔들흔들. 그래도 덩이는 멈추지 않았어요.',0,function(s){s.anim('d','a-tilt');s.to('d',{x:640,y:498},3000,'linear');s.cam(610,470,1.6,2600);s.fx('leaf').pop('휭!',430,420)}],
  ['d','다리에 오르자마자 힘이 풀렸는데… 건넜다!',['一上玻璃桥，腿就软了！','Yí shàng bōlíqiáo, tuǐ jiù ruǎn le!'],function(s){s.wide();s.fx('leaf',false).fx('spark');s.anim('d','a-jump',700);s.emo('d','♪')}]],
  bye:'할머니, 유리 다리에 올라서자마자 다리가 풀렸어요!',next:'높은 곳이 조금 덜 무서워졌어요. 이번엔 진짜 설산이에요!'},
 
@@ -68,7 +68,7 @@ lijiang:{ride:'plane',who:'민박 사장님',go:'서쪽으로 훌쩍! 물길이 
  z:[
  ['p','객실 카드 여기 있어요. 3층이에요!',['这是您的房卡，三楼。','Zhè shì nín de fángkǎ, sān lóu.'],function(s){s.tint('#1a2458',.42);s.fx('light');s.add('wh','wheel',508,566,.8,{z:2});s.anim('wh','a-spin');s.to('d',{x:440},10);s.to('p',{x:560,o:1},10)}],
  ['n','덩이는 물소리를 들으며 쿨쿨. 그리고 다음 날 아침 7시!',0,function(s){s.to('p',{o:0},500);s.anim('d','a-droop');s.emo('d','…');s.after(1600,function(){s.tint('#ffd98a',.12,1200).fx('light',false);s.anim('d','a-jump',700)})}],
- ['n','케이블카가 4,500m를 넘어 올라갔어요. 숨이 조금 가빠요.',0,function(s){s.to('d',{o:0},300);s.add('gd','gondola',300,560,1.2,{z:3});s.to('gd',{x:505,y:240,s:.7},4600,'linear');s.anim('gd','a-sway');s.cam(480,360,1.6,2400)}],
+ ['n','케이블카가 4,500m를 넘어 올라갔어요. 숨이 조금 가빠요.',0,function(s){s.to('d',{o:0},300);s.add('gd','gondola',300,560,1.2,{z:3,m:1});s.to('gd',{x:505,y:240,s:.7},4600,'linear');s.anim('gd','a-sway');s.cam(480,360,1.6,2400)}],
  ['d','해냈다! 고성도, 설산도 다 봤어요!',['除了古城，还要去玉龙雪山！','Chúle gǔchéng, hái yào qù Yùlóng Xuěshān!'],function(s){s.fx('snow');s.to('d',{x:506,y:234,s:.7,o:1,z:9},10);s.cam(506,240,2,1500);s.anim('d','a-jump',700);s.emo('d','!')}]],
  bye:'할머니, 고성 말고 옥룡설산에도 다녀왔어요!',next:'설산에서 덜덜 떨었더니, 사장님이 웃어요. "진짜 추위는 하얼빈이지!"'},
 
@@ -89,7 +89,7 @@ harbin:{ride:'plane',who:'아이스크림 사장님',go:'남서쪽에서 북동�
 
 beijing:{ride:'train',who:'고궁 직원',go:'할머니 댁 가까이로! 황제가 살던 궁궐, <b>베이징 고궁</b>으로 가요.',
  a:[
- ['n','<b>고궁</b>은 약 500년 동안 명나라와 청나라 황제들이 살던 궁궐이에요. 자금성이라고도 불러요.',0,function(s){s.cam(500,330,1.7,0).wide(4400);s.add('kt','kite',330,260,.9);s.to('kt',{x:640,y:150},9000,'ease-in-out');s.anim('kt','a-sway')}],
+ ['n','<b>고궁</b>은 약 500년 동안 명나라와 청나라 황제들이 살던 궁궐이에요. 자금성이라고도 불러요.',0,function(s){s.cam(500,330,1.7,0).wide(4400);s.add('kt','kite',330,260,.9,{m:1});s.to('kt',{x:640,y:150},9000,'ease-in-out');s.anim('kt','a-sway')}],
  ['d','방이 도대체 몇 개예요? 하나, 둘, 셋…',0,function(s){come(s,440);s.after(1500,function(){s.cam(500,460,1.6,1600);s.emo('d','?')})}],
  ['n','<b>9,999칸 반</b>이라는 전설이 있어요. 하늘나라 궁전이 1만 칸이라, 황제는 반 칸 적게 지었대요.',0,function(s){s.cam(500,380,1.9,2400);s.fx('light')}],
  ['p','잠깐! 예약하셨어요? 여권도 보여 주세요.',0,function(s){s.wide(1000).fx('light',false);meet(s);s.emo('d','!')}],
@@ -185,7 +185,7 @@ lanzhou:{ride:'plane',who:'국숫집 사부님',go:'동쪽 바다에서 황하�
  ['d','꼬르륵… 이 맛있는 냄새는 뭐지요?',0,function(s){come(s,450,738);s.emo('d','?');s.cam(400,600,1.5,1500)}],
  ['n','<b>란저우 소고기 국수</b>예요. 면 굵기를 고를 수 있어요. 아주 가는 마오시, 보통 얼시, 넓적한 콴!',0,function(s){s.cam(500,370,1.9,1500)}],
  ['p','허허, 말만 해요. 몇 초면 뽑아 드리지!',0,function(s){s.wide(1000);meet(s,590,746);s.add('nd','noodle',520,540,.3,{o:0,z:900});s.after(1200,function(){s.to('nd',{s:1.1,o:1,y:500},300);s.anim('nd','a-stretch')})}],
- ['d','우아, 하나가 둘, 둘이 넷, 넷이 여덟!',0,function(s){s.to('nd',{s:1.8},900).pop('쭈욱!',500,390);s.anim('d','a-jump',700);s.emo('d','!')}],
+ ['d','우아, 하나가 둘, 둘이 넷, 넷이 여덟!',0,function(s){s.to('nd',{s:1.45},900).pop('쭈욱!',500,390);s.anim('d','a-jump',700);s.emo('d','!')}],
  ['n','무엇을 넣고 무엇을 뺄지도 말할 수 있어요. 얼른 주문해 봐요!',0,function(s){s.to('nd',{o:0},300);jump(s)}]],
  z:[
  ['p','자, 다 뽑았다! 보통 굵기 소고기 국수요!',['你看，我把面拉好了！','Nǐ kàn, wǒ bǎ miàn lā hǎo le!'],function(s){s.steam('a',338,560,1.4);s.to('d',{x:430,y:738},10);s.to('p',{x:590,y:746,o:1},10);s.add('bw','bowl',590,660,.5,{z:900});s.to('bw',{x:500,y:650,s:1.5},900)}],
