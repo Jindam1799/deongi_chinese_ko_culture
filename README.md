@@ -14,7 +14,8 @@
 | --- | --- |
 | 회화·짝꿍어휘·어법·내 문장 | `data/cities.js` |
 | 도시별 이야기와 움직임 | `data/story.js` (움직임 도구는 `stage.js`) |
-| 풍경·건물·사람 / 소품·탈것 그림 | `tools/scene_art.js` / `tools/props_art.js` → `python3 tools/scene_art.py <덩이 중국어 앱 폴더> [이름…]` → `art/` |
+| 풍경·건물·사람 / 소품·탈것 그림 | `tools/scene_art.js` / `tools/props_art.js` (작은 것들과 움직이는 이웃은 `tools/small_art.js`) → `python3 tools/scene_art.py <덩이 중국어 앱 폴더> [이름…]` → `art/` |
+| 배경에서 지나가는 자전거, 비둘기, 판다 | `data/ambient.js` |
 | 지도 | `mapview.js`, `geo.js`(위도·경도 → 자리와 거리), `data/map.js` (Natural Earth 1:50m, 퍼블릭 도메인) |
 | 음성·앱 주소 | `config.js` |
 

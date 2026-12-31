@@ -19,7 +19,7 @@ var I={spk:'<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.
  x:svg('M6 6l12 12M18 6L6 18'),back:svg('M15 5l-7 7 7 7'),menu:svg('M4 7h16M4 12h16M4 17h16'),map:svg('M3.500 6.500L9 4l6 2.500 5.500-2.500v13.500L15 20l-6-2.500L3.500 20zM9 4v13.500M15 6.500V20'),
  stamp:svg('M5 20.500h14M6 17v-2.500a1.500 1.500 0 0 1 1.500-1.500H10c.6-2-1.500-3.500-1.500-6a3.500 3.500 0 0 1 7 0c0 2.500-2.100 4-1.500 6h2.500a1.500 1.500 0 0 1 1.500 1.500V17z'),book:svg('M12 6.500C10 4.800 7 4.300 3.500 4.800V18.500C7 18 10 18.500 12 20.200C14 18.500 17 18 20.500 18.500V4.800C17 4.300 14 4.800 12 6.500zM12 6.500V20'),
  again:svg('M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.800 3.500v4.300h-4.300'),all:svg('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'),ok:svg('M5 12.500l4.500 4.500L19 7.500'),play:svg('M8 5.500v13l10.500-6.500z'),plus:svg('M12 5v14M5 12h14'),minus:svg('M5 12h14')};
-function pic(id){return'<img class="scn" src="art/s-'+ART(id)+'.webp" alt="" loading="lazy">'}
+function pic(id){return'<img class="scn" src="art/s-'+ART(id)+'.webp" alt="" loading="lazy">'+((window.FRONTS||[]).indexOf(ART(id))>=0?'<img class="scn" src="art/f-'+ART(id)+'.webp" alt="" loading="lazy">':'')}
 function band(id,c){return'<div class="band">'+pic(id)+dg(c||'bob')+'</div>'}
 function NV(id){return BY[id]&&BY[id].voice==='f'?'xiaoyi':'yunxi'}
 function dg(c){return'<span class="dgw '+(c||'')+'">'+DEONGI()+'</span>'}

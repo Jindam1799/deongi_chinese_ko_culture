@@ -180,4 +180,5 @@ plane:[[-166,-88,336,158],function(){var e='#26364f',s=cl('M-140-46L-104-4H-138L
  s+=[12,3,6,9].map(function(h){var a=h*.5236;return Z((23.500*Math.sin(a)).toFixed(1),(-23.500*Math.cos(a)+3.800).toFixed(1),h,10.500,'#5a2f1c')}).join('');
  return s+'<g transform="rotate('+q[1]*30+')">'+P('M-2.600 5L-2-14L0-20L2-14L2.600 5Z','#2a1610',X)+'</g>'+P('M-1.700 7L-1.300-24L0-31L1.300-24L1.700 7Z','#2a1610',X)+O(0,0,3.800,rg('#ffb0a0','#d8303c','#8a1420'),ln('#4a0c14',1))+shine('M-26-14Q-20-26-8-29',3.500,.75)}]});
 S.camelfn=camel;
+S.H={ln:ln,cl:cl,gv:gv,gh:gh,rg:rg,op:op,rr:rr,sha:sha,shine:shine,grain:grain,wood:wood,wheel:wheel,flower:flower,cloudMark:cloudMark,steam:steam};
 return S};
