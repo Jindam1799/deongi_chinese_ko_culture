@@ -41,7 +41,7 @@ function mark(id,k){(S.steps[id]=S.steps[id]||{})[k]=1;save()}
 function nstep(id){return STEPS.filter(function(s){return done(id,s[0])}).length}
 function nextCity(){var c=C.find(function(c){return!S.stamps[c.id]});return c&&c.id}
 var view=null;
-function show(html,cls){SAY.stop();onsize=null;if(view){var v=view;view=null;v()}app.innerHTML='<section class="screen '+(cls||'')+'">'+html+'</section>'}
+function show(html,cls){SAY.stop();endTurn();onsize=null;if(view){var v=view;view=null;v()}app.innerHTML='<section class="screen '+(cls||'')+'">'+html+'</section>'}
 // 어느 화면도 스크롤하지 않음: 내용이 넘치면 글자를 조금 줄이고(.fitb), 목록은 쪽으로 넘김(pager)
 function fit(b){var f=b.firstElementChild,z=app.clientWidth>=600?1.32:1;if(!f)return;f.style.zoom=z;while(b.scrollHeight>b.clientHeight+1&&z>.56){z-=.04;f.style.zoom=z}}
 var rq=0;function refit(){cancelAnimationFrame(rq);rq=requestAnimationFrame(function(){$$('.fitb').forEach(fit)})}
@@ -124,17 +124,27 @@ function prog(n,t){var p=$('#pg');if(p)p.style.width=(t?n/t*100:0)+'%';var k=$('
 function finish(id,k){var i=STEPS.findIndex(function(s){return s[0]===k});mark(id,k);FX('ok');SAY.stop();var n=STEPS[i+1],w=sheet('<div class="shdg">'+dg('jmp')+'</div><h2>'+STEPS[i][1].replace('!','')+', 해냈어요!</h2><p class="note">'+['눈과 귀에 익숙해지면 충분해요. 다음 단계에서 또 만나요.','짧은 덩어리가 긴 문장이 되었어요.','실제로 이렇게 말하면 통해요.','내 이야기로 말한 문장이 가장 오래 남아요.','','섞어서 반복할수록 입에서 빨리 나와요.'][i]+'</p>'+(n?'<button class="primary" type="button" id="fn">'+n[1]+' 하러 가기</button>':'')+'<button class="'+(n?'secondary':'primary')+'" type="button" id="fb">'+BY[id].ko+' 화면으로</button>');
  if(n)$('#fn',w).onclick=function(){RUN[n[0]](id)};$('#fb',w).onclick=function(){city(id)}}
 
-/* 만나기: 듣고 따라 하기 */
+/* 따라 말할 차례: 소리가 끝나면 '딩동' → 말할 시간만큼 마이크 칸이 차오름 */
+var MIC='<svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a3.200 3.200 0 0 1 3.200 3.200v4.600a3.200 3.200 0 0 1-6.400 0V6.700A3.200 3.200 0 0 1 12 3.500zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/></svg>',tseq=0,ttm=0;
+function talkMs(t){return Math.round((1300+t.replace(/[^\u3400-\u9fff]/g,'').length*400)/(S.rate||1))}
+function endTurn(){tseq++;clearTimeout(ttm);BGM.hold(false)}
+function yourTurn(el,t,done){var me=++tseq;clearTimeout(ttm);BGM.hold(true);
+ ttm=setTimeout(function(){if(me!==tseq||!el.isConnected)return endTurn();FX('turn');el.style.setProperty('--ms',talkMs(t)+'ms');el.classList.remove('f');el.classList.add('now');
+  ttm=setTimeout(function(){if(me!==tseq)return;BGM.hold(false);if(el.isConnected){el.classList.remove('now');el.classList.add('f');done&&done()}},talkMs(t)+350)},220)}
+var REP='<div class="turn one">'+MIC+'<span>따라 말해요</span></div>';
+function echo(t,o,box){SAY(t,o).then(function(ok){var r=ok&&$('.turn',box);if(r)yourTurn(r,t)})}
+/* 만나기: 듣기 → 딩동 → 따라 말하기를 저절로 두 번. 두 번을 마쳐야 다음으로 넘어감 */
 function meet(id){
- var c=BY[id],W=c.words,i=0,heard={};
+ var c=BY[id],W=c.words,i=0,heard={},run=0;
  show(head()+'<div class="qcard" id="cd"></div><div class="btns"><button class="secondary" id="pv" type="button">이전</button><button class="primary" id="nx" type="button"></button></div>');
  $('#q').onclick=function(){city(id)};
- function draw(){var w=W[i],h=esc(w[1]).replace(w[0],'<em>'+w[0]+'</em>');prog(i+1,W.length);heard[i]=heard[i]||1;
-  $('#cd').innerHTML='<span class="qkind">짝꿍 덩어리</span>'+band(id)+'<div class="fitb"><div class="fi"><div class="big in">'+hzpy(h,w[2])+'</div><p class="kor">'+esc(w[3])+'</p>'+say(w[1])+'<div class="twice"><span></span><span></span></div><p class="lead">듣고 따라 해요. 외우지 않아도 괜찮아요.</p></div></div>';
-  function dot(){$$('.twice span').forEach(function(s,k){s.className=heard[i]>k?'f':'';s.textContent=['한 번','두 번'][k]})}dot();
-  $('#cd .say').addEventListener('click',function(){heard[i]++;dot()});
-  $('#pv').disabled=!i;$('#nx').textContent=i<W.length-1?'다음 덩어리':'다 만났어요';SAY(w[1],{btn:$('#cd .say')})}
- $('#pv').onclick=function(){if(i){i--;draw()}};$('#nx').onclick=function(){if(i<W.length-1){i++;draw()}else finish(id,'meet')};draw();
+ function lbl(){var k=heard[i]||0,n=$('#nx');n.disabled=k<2;n.textContent=k<2?'두 번 따라 말해요':i<W.length-1?'다음 덩어리':'다 만났어요';$('#say2').textContent=k>=2?'두 번 다 말했어요!':'소리를 듣고, 딩동 하면 따라 말해요'}
+ function round(){var my=++run,w=W[i],k=heard[i]||0,T=$$('.turn');endTurn();T.forEach(function(t,n){t.className='turn'+(n<k?' f':'')});lbl();
+  SAY(w[1],{btn:$('#cd .say')}).then(function(ok){if(!ok||my!==run||k>=2)return;yourTurn(T[k],w[1],function(){if(my!==run)return;heard[i]=k+1;lbl();if(k+1<2)ttm=setTimeout(function(){if(my===run)round()},450);else FX('ok')})})}
+ function draw(){var w=W[i],h=esc(w[1]).replace(w[0],'<em>'+w[0]+'</em>');prog(i+1,W.length);
+  $('#cd').innerHTML='<span class="qkind">짝꿍 덩어리</span>'+band(id)+'<div class="fitb"><div class="fi"><div class="big in">'+hzpy(h,w[2])+'</div><p class="kor">'+esc(w[3])+'</p><button class="say" type="button" aria-label="다시 듣기">'+I.spk+'</button><div class="turns" role="status"><div class="turn">'+MIC+'<span>한 번</span></div><div class="turn">'+MIC+'<span>두 번</span></div></div><p class="lead" id="say2"></p></div></div>';
+  $('#cd .say').onclick=round;$('#pv').disabled=!i;round()}
+ $('#pv').onclick=function(){if(i){i--;draw()}};$('#nx').onclick=function(){if((heard[i]||0)<2)return;if(i<W.length-1){i++;draw()}else finish(id,'meet')};draw();
 }
 /* 늘리기: 덩어리를 한 칸씩. 새로 붙은 곳은 빨갛게, 덩이도 조금씩 커짐 */
 function diff(a,b){var n=a.length,m=b.length,L=[],i,j;for(i=0;i<=n;i++)L.push(new Array(m+1).fill(0));for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
@@ -146,9 +156,9 @@ function grow(id){
  function rule(){prog(0,6);box('오늘의 어법 덩어리','<div class="gcard"><div class="gf" lang="zh-CN">'+esc(g.f)+'</div><p>'+esc(g.m)+'</p></div>'+g.ex.map(function(e){var h=e[0].replace(/\|/g,'');return'<div class="exr">'+say(h,0,1)+'<div>'+hzpy(esc(h),e[1])+'<span class="ko">'+esc(e[2])+'</span></div></div>'}).join(''));$('#nx').textContent='리듬처럼 말해 봤어요'}
  function tip(){box('자주 막히는 곳','<div class="gdg" style="width:84px">'+dg('bob')+'</div><p class="kor lg">'+esc(g.tip)+'</p><p class="xo" lang="zh-CN"><span class="bx">'+esc(g.no)+'</span><span class="bo">'+esc(g.yes)+'</span></p>');$('#nx').textContent='덩어리 늘리러 가기'}
  function draw(){var r=c.grow[i],pv=i?c.grow[i-1]:null;prog(i+1,6);
-  box((i+1)+'번째 칸',(pv?'<button type="button" class="prv" data-say="'+esc(pv[1])+'"><span lang="zh-CN">'+esc(pv[1])+'</span></button>':'')+'<div class="gdg" style="width:'+(56+i*9)+'px">'+dg(open?'jmp':'bob')+'</div><p class="kor lg">'+esc(r[0])+'</p>'+(open?'<div class="big in">'+hzpy(diff(pv?pv[1]:'',r[1]),r[2])+'</div>'+say(r[1]):'<p class="ask">중국어로 먼저 말해 봐요</p>'));
+  box((i+1)+'번째 칸',(pv?'<button type="button" class="prv" data-say="'+esc(pv[1])+'"><span lang="zh-CN">'+esc(pv[1])+'</span></button>':'')+'<div class="gdg" style="width:'+(56+i*9)+'px">'+dg(open?'jmp':'bob')+'</div><p class="kor lg">'+esc(r[0])+'</p>'+(open?'<div class="big in">'+hzpy(diff(pv?pv[1]:'',r[1]),r[2])+'</div>'+say(r[1])+REP:'<p class="ask">중국어로 먼저 말해 봐요</p>'));
   $('#nx').textContent=open?(i<5?'한 칸 더 늘리기':'여섯 칸 완성!'):'열어 보기'}
- $('#nx').onclick=function(){SAY.stop();if(i===-2){i=-1;tip();return}if(i<0){i=0;draw();return}if(!open){open=true;draw();SAY(c.grow[i][1],{btn:$('.grow .fi>.say')});return}if(i<5){i++;open=false;draw()}else finish(id,'grow')};rule();
+ $('#nx').onclick=function(){SAY.stop();endTurn();if(i===-2){i=-1;tip();return}if(i<0){i=0;draw();return}if(!open){open=true;draw();echo(c.grow[i][1],{btn:$('.grow .fi>.say')},$('.grow'));return}if(i<5){i++;open=false;draw()}else finish(id,'grow')};rule();
 }
 /* 대화: 먼저 듣기 → 내가 덩이 되기 */
 function talk(id){
@@ -157,8 +167,8 @@ function talk(id){
  show(head()+'<div class="seg"><button type="button" data-m="0">먼저 듣기</button><button type="button" data-m="1">내가 덩이 되기</button></div><div class="tscene"><div class="tbg">'+pic(id)+'</div><b class="tpl">'+c.place+'</b><img class="tnp" src="art/p-'+ART(id)+'.webp" alt=""><div class="tdg">'+dg()+'</div></div><div class="tbub" id="bd" aria-live="polite"></div><div class="btns"><button class="secondary" id="pv" type="button">이전</button><button class="primary" id="nx" type="button"></button></div>');
  $('#q').onclick=function(){city(id)};
  function draw(){var l=T[n],me=l[0]==='我',b=$('#bd');prog(n+1,T.length);b.dataset.who=me?'d':'p';$('.tscene').dataset.who=me?'d':'p';
-  b.innerHTML='<span class="gname">'+(me?'덩이':who)+'</span><div class="fitb"><div class="fi">'+(hid?'<p class="kor lg">'+esc(l[3])+'</p><p class="ask">덩이 차례! 먼저 말해 봐요</p>':'<div class="br">'+hzpy(hot(n),l[2])+'</div><span class="ko">'+esc(l[3])+'</span>'+say(l[1],!me&&NV(id),1))+'</div></div>';
-  $('#pv').disabled=!n;$('#nx').textContent=hid?'말했어요, 확인하기':n<T.length-1?'다음 말':mode===0?'이번엔 내가 덩이 되기':'대화 끝!';if(hid)SAY.stop();else SAY(l[1],{npc:!me&&NV(id),btn:$('.say',b)})}
+  b.innerHTML='<span class="gname">'+(me?'덩이':who)+'</span><div class="fitb"><div class="fi">'+(hid?'<p class="kor lg">'+esc(l[3])+'</p><p class="ask">덩이 차례! 먼저 말해 봐요</p>':'<div class="br">'+hzpy(hot(n),l[2])+'</div><span class="ko">'+esc(l[3])+'</span><div class="sayr">'+say(l[1],!me&&NV(id),1)+(mode===0||me?REP:'')+'</div>')+'</div></div>';
+  $('#pv').disabled=!n;$('#nx').textContent=hid?'말했어요, 확인하기':n<T.length-1?'다음 말':mode===0?'이번엔 내가 덩이 되기':'대화 끝!';endTurn();if(hid){SAY.stop();FX('turn')}else echo(l[1],{npc:!me&&NV(id),btn:$('.say',b)},b)}
  function at(k){n=k;hid=mode===1&&T[n][0]==='我';draw()}
  function setMode(m){mode=m;$$('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m==m)});at(0)}
  $('#nx').onclick=function(){if(hid){hid=false;draw()}else if(n<T.length-1)at(n+1);else if(mode===0)setMode(1);else finish(id,'talk')};$('#pv').onclick=function(){if(n)at(n-1)};
@@ -187,8 +197,8 @@ function run(keys,o){
  function next(){SAY.stop();if(!Q.length)return o.end(total,wrong);lock=false;prog(ok,total);draw(build(Q[0]))}
  function result(q,good){if(lock)return;lock=true;FX(good?'ok':'no');Q.shift();
   if(good){ok++;if(S.miss[q.key]&&!retry[q.key])delete S.miss[q.key]}else{wrong++;retry[q.key]=1;S.miss[q.key]=1;Q.splice(Math.min(3,Q.length),0,q.key)}save();prog(ok,total);
-  var w=sheet('<div class="ficon'+(good?'':' no')+'">'+(good?I.ok:I.again)+'</div><h2>'+(good?['맞았어요!','툭 나왔네요!','좋아요!'][ok%3]:'괜찮아요, 조금 뒤에 또 만나요')+'</h2><div class="acard"><div class="w">'+say(q.hz,q.npc)+'<div>'+hzpy(q.gap?esc(q.hz).replace(q.gap,'<em>'+q.gap+'</em>'):esc(q.hz),q.py)+'</div></div><div class="m">'+esc(q.ko)+'</div></div><button class="primary" type="button">'+(good?'다음':'한 번 따라 말하고 다음')+'</button>');
-  $('.primary',w).onclick=function(){w.remove();next()};$('.primary',w).focus({preventScroll:true});SAY(q.hz,{npc:q.npc,btn:$('.say',w)})}
+  var w=sheet('<div class="ficon'+(good?'':' no')+'">'+(good?I.ok:I.again)+'</div><h2>'+(good?['맞았어요!','툭 나왔네요!','좋아요!'][ok%3]:'괜찮아요, 조금 뒤에 또 만나요')+'</h2><div class="acard"><div class="w">'+say(q.hz,q.npc)+'<div>'+hzpy(q.gap?esc(q.hz).replace(q.gap,'<em>'+q.gap+'</em>'):esc(q.hz),q.py)+'</div></div><div class="m">'+esc(q.ko)+'</div></div>'+(good?'':REP)+'<button class="primary" type="button">'+(good?'다음':'한 번 따라 말하고 다음')+'</button>');
+  $('.primary',w).onclick=function(){endTurn();w.remove();next()};$('.primary',w).focus({preventScroll:true});echo(q.hz,{npc:q.npc,btn:$('.say',w)},w)}
  function draw(q){var b=$('#qb'),h='<div class="qcard"><span class="qkind'+(retry[q.key]?' rev':'')+'">'+(retry[q.key]?'또 만났어요 · ':'')+q.kind+'</span>'+band(q.c.id)+'<div class="fitb"><div class="fi"><p class="qins">'+q.ins+'</p>';
   if(q.k==='m')h+='<div class="big">'+hzpy(esc(q.hz),q.py)+'</div>'+say(q.hz);
   if(q.k==='l')h+='<button class="say xl" type="button" data-say="'+esc(q.hz)+'" aria-label="다시 듣기">'+I.spk+'</button><p class="kor" id="ht"><button type="button" class="lnk">뜻 힌트 보기</button></p>';
@@ -219,10 +229,10 @@ function ending(){show('<div class="full"><div class="map" id="map"></div><div c
 /* 1초 툭 */
 function flash(id){var c=BY[id],Q=shuf(c.flash.map(function(_,i){return i})),t=Q.length,ok=0,open=false,again={};
  show(head()+'<div class="qcard fl" id="cd"></div><div class="btns" id="bt"></div>');$('#q').onclick=function(){city(id)};
- function draw(){prog(ok,t);var k=Q[0],f=c.flash[k];$('#cd').innerHTML='<span class="qkind'+(again[k]?' rev':'')+'">'+(again[k]?'또 만났어요':'1초 툭!')+'</span>'+band(id,open?'jmp':'bob')+'<div class="fitb"><div class="fi"><p class="kor lg">'+esc(f[0])+'</p>'+(open?'<div class="big in">'+hzpy(esc(f[1]),f[2])+'</div>'+say(f[1]):'<div class="onesec" aria-hidden="true"><i></i></div><p class="lead">느려도 괜찮아요. 먼저 말해 봐요.</p>')+'</div></div>';
+ function draw(){prog(ok,t);var k=Q[0],f=c.flash[k];$('#cd').innerHTML='<span class="qkind'+(again[k]?' rev':'')+'">'+(again[k]?'또 만났어요':'1초 툭!')+'</span>'+band(id,open?'jmp':'bob')+'<div class="fitb"><div class="fi"><p class="kor lg">'+esc(f[0])+'</p>'+(open?'<div class="big in">'+hzpy(esc(f[1]),f[2])+'</div>'+say(f[1])+REP:'<div class="onesec" aria-hidden="true"><i></i></div><p class="lead">느려도 괜찮아요. 먼저 말해 봐요.</p>')+'</div></div>';
   $('#bt').className='btns'+(open?' eq':' one');$('#bt').innerHTML=open?'<button class="secondary" type="button" id="no">한 번 더 만날래요</button><button class="primary" type="button" id="ys">툭 나왔어요</button>':'<button class="primary" type="button" id="op">말했어요, 확인하기</button>';
-  if(open){$('#ys').onclick=function(){Q.shift();ok++;nx()};$('#no').onclick=function(){var k=Q.shift();again[k]=1;Q.splice(Math.min(3,Q.length),0,k);nx()}}else $('#op').onclick=function(){open=true;draw();SAY(f[1],{btn:$('#cd .say')})}}
- function nx(){FX('tap');SAY.stop();open=false;if(Q.length)draw();else{prog(t,t);finish(id,'flash')}}draw()}
+  if(open){$('#ys').onclick=function(){Q.shift();ok++;nx()};$('#no').onclick=function(){var k=Q.shift();again[k]=1;Q.splice(Math.min(3,Q.length),0,k);nx()}}else $('#op').onclick=function(){open=true;draw();echo(f[1],{btn:$('#cd .say')},$('#cd'))}}
+ function nx(){FX('tap');SAY.stop();endTurn();open=false;if(Q.length)draw();else{prog(t,t);finish(id,'flash')}}draw()}
 RUN={meet:meet,grow:grow,talk:talk,mine:mine,quiz:quiz,flash:flash};
 
 /* ---------- 도장첩 · 덩어리장 · 다시 만나기 ---------- */

@@ -26,6 +26,6 @@ SAY.stop=stop;
 // 아이폰: 첫 터치에서 소리를 열어 둠
 addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}ac();window.BGM&&BGM.open(A)},{once:true,capture:true});
 var A=null;function ac(){try{A=A||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended')A.resume()}catch(e){}return A}
-var FXS={ok:[[660,0,.12],[880,.1,.2]],no:[[330,0,.14],[277,.12,.2]],tap:[[520,0,.05]],go:[[440,0,.1],[554,.1,.1],[660,.2,.22]],stamp:[[140,0,.16],[784,.18,.14],[988,.3,.14],[1318,.42,.34]]};
-window.FX=function(n){if(window.MUTE||!A)return;FXS[n].forEach(function(q){var o=A.createOscillator(),g=A.createGain(),t=A.currentTime+q[1];o.type=n==='no'?'sine':'triangle';o.frequency.value=q[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+q[2]);o.connect(g).connect(A.destination);o.start(t);o.stop(t+q[2]+.03)})};
+var FXS={ok:[[660,0,.12],[880,.1,.2]],no:[[330,0,.14],[277,.12,.2]],turn:[[1047,0,.16],[1568,.15,.42]],tap:[[520,0,.05]],go:[[440,0,.1],[554,.1,.1],[660,.2,.22]],stamp:[[140,0,.16],[784,.18,.14],[988,.3,.14],[1318,.42,.34]]};
+window.FX=function(n){if(window.MUTE||!A)return;FXS[n].forEach(function(q){var o=A.createOscillator(),g=A.createGain(),t=A.currentTime+q[1];o.type=n==='no'?'sine':'triangle';o.frequency.value=q[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(n==='turn'?.2:.12,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+q[2]);o.connect(g).connect(A.destination);o.start(t);o.stop(t+q[2]+.03)})};
 })();
