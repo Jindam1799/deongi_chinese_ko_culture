@@ -6,10 +6,10 @@ var C=window.CITIES,ST=window.STORY,app=document.getElementById('app'),BY={};C.f
 // 도시 수는 어디에도 적지 않음. data/cities.js 에 더하면 저절로 늘어남. 이야기·그림이 아직 없으면 기본 이야기와 art 에 적은 그림을 씀
 var N=C.length;function ART(id){return(BY[id]&&BY[id].art)||id}
 function tale(id){if(ST[id])return ST[id];var c=BY[id],f=[c.hero[0],c.hero[1]];return{ride:'train',who:c.who||'그 도시 사람',at:ART(id),npc:ART(id),go:'이번에는 <b>'+ro(c.ko)+'</b> 가요!',a:[['n','<b>'+c.ko+'</b>에 도착했어요! '+esc(c.sub),0,function(s){s.wide(0);s.walk('d',440,705,1500)}],['p','어서 와요! 무엇을 도와줄까요?',0,function(s){s.to('p',{o:1},10);s.walk('p',585,712,1300)}],['d','덩어리를 몇 개 챙겨서 말해 볼게요!',0,function(s){s.anim('d','a-jump',700);s.emo('d','!')}]],z:[['p','아주 잘 통했어요!',0,function(s){s.to('d',{x:440},10);s.to('p',{x:585,o:1},10);s.anim('p','a-nod',900);s.fx('spark')}],['d',c.hero[2]||'덩어리로 말하니 툭 나왔어요!',f,function(s){s.anim('d','a-jump',700);s.emo('d','♥')}]],bye:'할머니, '+c.ko+'에 다녀왔어요!',next:'다음엔 어디로 가 볼까요?'}}
-var KEY='deongiCNculture1',S={loc:'home',seen:{},steps:{},stamps:{},miss:{},mine:{},py:true,rate:1,mute:false,intro:false,outro:false};
+var KEY='deongiCNculture1',S={loc:'home',seen:{},steps:{},stamps:{},miss:{},mine:{},py:true,rate:1,mute:false,bgm:true,song:'',intro:false,outro:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function apply(){window.RATE=S.rate;window.MUTE=S.mute;document.documentElement.classList.toggle('nopy',!S.py)}apply();
+function apply(){window.RATE=S.rate;window.MUTE=S.mute;BGM.on(S.bgm!==false);document.documentElement.classList.toggle('nopy',!S.py)}apply();
 function $(s,r){return(r||app).querySelector(s)}function $$(s,r){return[].slice.call((r||app).querySelectorAll(s))}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -21,6 +21,8 @@ var I={spk:'<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.
  again:svg('M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.800 3.500v4.300h-4.300'),all:svg('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'),ok:svg('M5 12.500l4.500 4.500L19 7.500'),play:svg('M8 5.500v13l10.500-6.500z'),plus:svg('M12 5v14M5 12h14'),minus:svg('M5 12h14')};
 function pic(id){return'<img class="scn" src="art/s-'+ART(id)+'.webp" alt="" loading="lazy">'+((window.FRONTS||[]).indexOf(ART(id))>=0?'<img class="scn" src="art/f-'+ART(id)+'.webp" alt="" loading="lazy">':'')}
 function band(id,c){return'<div class="band">'+pic(id)+dg(c||'bob')+'</div>'}
+// 도시마다 그 고장 민요. 새 도시에 노래를 정하지 않으면 목록에서 하나를 골라 줌
+function tune(id,s){var K=Object.keys(SONGS);BGM.set((BY[id]&&BY[id].song)||CITYSONG[id]||K[C.indexOf(BY[id])%K.length],s)}
 function NV(id){return BY[id]&&BY[id].voice==='f'?'xiaoyi':'yunxi'}
 function dg(c){return'<span class="dgw '+(c||'')+'">'+DEONGI()+'</span>'}
 function say(hz,npc,sm){return'<button class="say'+(sm?' sm':'')+'" type="button" data-say="'+esc(hz)+'"'+(npc?' data-npc="'+npc+'"':'')+' aria-label="듣기">'+I.spk+'</button>'}
@@ -69,6 +71,7 @@ function home(){
  if(!S.intro)return story('intro','a',function(){S.intro=true;save();home()});
  var nx=nextCity();sel=sel&&BY[sel]?sel:(nx||(BY[S.loc]?S.loc:C[0].id));
  show('<div class="map" id="map"></div><div class="hud"><div class="brandL" role="img" aria-label="덩이">'+DLOGO+'</div><button class="mchip" type="button" data-tab="stamp">'+I.stamp+'<b>'+Object.keys(S.stamps).length+'</b> / '+N+'</button><button class="icon" type="button" id="za" aria-label="지도 전체 보기">'+I.all+'</button><button class="icon" type="button" data-menu aria-label="설정">'+I.menu+'</button></div><div class="dock"><div class="pick" id="pk"></div>'+tabs('map')+'</div>','home bleed');
+ BGM.set(MAPSONGS);
  var mv=MapView($('#map'),{pad:function(){var d=$('.dock');return d?d.offsetHeight:0},pick:function(id){FX('tap');pick(id)}}),pk=$('#pk');
  function card(d){var c=BY[sel],n=nstep(sel),here=S.loc===sel&&S.seen[sel],km=kmOf(S.loc,sel),i=C.indexOf(c);
   pk.innerHTML='<button class="icon arw" type="button" data-d="-1" aria-label="앞 도시"'+(i?'':' disabled')+'>'+I.back+'</button><div class="pin1 '+(d>0?'fr':d<0?'fl':'')+'"><div class="cpic">'+pic(sel)+'</div><div class="cinfo"><div class="cname"><b>'+c.ko+'</b><span lang="zh-CN">'+c.hz+'</span></div><p>'+esc(c.sit||c.sub)+'</p><span class="dots" role="img" aria-label="6단계 중 '+n+'단계 했어요">'+STEPS.map(function(s){return'<i class="'+(done(sel,s[0])?'f':'')+'"></i>'}).join('')+'</span></div>'+(S.stamps[sel]?seal(c):'')+'</div><button class="icon arw fwd" type="button" data-d="1" aria-label="다음 도시"'+(i<N-1?'':' disabled')+'>'+I.back+'</button><button class="primary go" type="button" data-go="'+sel+'">'+(here?'들어가기':km?'덩이와 출발! <small>'+km.toLocaleString()+'km</small>':'덩이와 출발!')+'</button>';
@@ -97,7 +100,7 @@ function travel(id){
 function story(id,part,cb){
  var o=ST[id]||tale(id),place=o.at||ART(id),npc=o.npc||ART(id),L=o[part],i=-1,fin=false;
  show('<div class="full story"><div class="stage" id="sg"></div><div class="gdtop"><div class="gdots">'+L.map(function(){return'<i></i>'}).join('')+'</div><button class="gchip" id="sk" type="button">건너뛰기 ›</button></div><button class="gbub" id="bub" type="button"><span class="gname"></span><span class="gtx"></span><span class="gnext" aria-hidden="true"></span></button></div>','bleed');
- var sg=STAGE($('#sg'),place,npc);view=function(){sg.end();clearTimeout(tt)};
+ tune(id);var sg=STAGE($('#sg'),place,npc);view=function(){sg.end();clearTimeout(tt)};
  function out(){if(fin)return;fin=true;cb()}
  // 글자가 한 자씩 나옴. 나오는 중에 누르면 한꺼번에 보여 줌
  var ty=0,tt=0;function all(){clearTimeout(tt);ty=0;$$('.ty s').forEach(function(x){x.className='v'});$('#bub').classList.add('rdy')}
@@ -110,9 +113,10 @@ function story(id,part,cb){
 function city(id){
  S.loc=id;S.seen[id]=1;save();sel=id;
  var c=BY[id],nx=STEPS.find(function(s){return!done(id,s[0])});
+ tune(id);
  show('<div class="cscene">'+pic(id)+'<img class="cnp" src="art/p-'+ART(id)+'.webp" alt=""><div class="cbdg">'+dg('bob')+'</div></div><div class="hud"><button class="icon" id="bk" type="button" aria-label="지도로">'+I.map+'</button><h1 class="ctt">'+c.ko+' <span lang="zh-CN">'+c.hz+'</span></h1>'+(S.stamps[id]?seal(c):'')+'</div><div class="cplay"><button class="gchip" data-st="a" type="button">'+I.play+'도착 이야기</button>'+(S.stamps[id]?'<button class="gchip" data-st="z" type="button">'+I.play+'해결 이야기</button>':'')+'</div><div class="dock cd"><div class="hero">'+say(c.hero[0],0,1)+'<div>'+hzpy(esc(c.hero[0]),c.hero[1])+'</div></div><div class="tilesg">'+STEPS.map(function(s,i){var f=done(id,s[0]);return'<button class="stp6'+(nx===s?' cur':'')+(f?' f':'')+'" type="button" data-s="'+s[0]+'" aria-label="'+s[1]+(f?', 했어요':'')+'">'+svg(s[3])+'<b>'+s[2]+'</b>'+(f?'<i>'+I.ok+'</i>':'')+'</button>'}).join('')+'</div><button class="primary" id="nx" type="button">'+(nx?nx[1]:'다음 도시로')+'</button></div>','city bleed');
  $('#bk').onclick=home;$$('[data-st]').forEach(function(b){b.onclick=function(){story(id,b.dataset.st,function(){city(id)})}});
- function run1(k){FX('tap');RUN[k](id)}
+ function run1(k){FX('tap');tune(id,.6);RUN[k](id)}
  $$('[data-s]').forEach(function(b){b.onclick=function(){run1(b.dataset.s)}});$('#nx').onclick=function(){if(nx)run1(nx[0]);else{sel=nextCity()||null;home()}};
 }
 function head(){return'<div class="gtop"><button class="icon" id="q" type="button" aria-label="그만하기">'+I.x+'</button><div class="line"><i id="pg"></i></div><span class="count" id="ct"></span></div>'}
@@ -222,7 +226,7 @@ function flash(id){var c=BY[id],Q=shuf(c.flash.map(function(_,i){return i})),t=Q
 RUN={meet:meet,grow:grow,talk:talk,mine:mine,quiz:quiz,flash:flash};
 
 /* ---------- 도장첩 · 덩어리장 · 다시 만나기 ---------- */
-function stampBook(){var n=Object.keys(S.stamps).length;show(top()+'<div class="hrow"><h2 class="hph">도장첩</h2><span class="cnt"><b>'+n+'</b> / '+N+'</span>'+(S.outro?'<button class="gchip" type="button" id="ou">'+I.play+'마지막 이야기</button>':'')+'</div><div class="pgh" id="pg1"></div>'+tabs('stamp'));
+function stampBook(){BGM.set(MAPSONGS);var n=Object.keys(S.stamps).length;show(top()+'<div class="hrow"><h2 class="hph">도장첩</h2><span class="cnt"><b>'+n+'</b> / '+N+'</span>'+(S.outro?'<button class="gchip" type="button" id="ou">'+I.play+'마지막 이야기</button>':'')+'</div><div class="pgh" id="pg1"></div>'+tabs('stamp'));
  var L=C.map(function(c){var t=S.stamps[c.id];return'<button type="button" class="scell" data-c="'+c.id+'">'+(t?seal(c):'<div class="seal off" lang="zh-CN"><span class="n'+c.hz.length+'">'+c.hz+'</span></div>')+'<b>'+c.ko+'</b></button>'});L.push('<div class="scell soon"><div class="seal off">＋</div><b>새 도시 준비 중</b></div>');
  pager($('#pg1'),L,app.clientWidth>600?4:3,122,Math.max(0,C.indexOf(BY[S.loc])));
  $('#pg1').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;sel=b.dataset.c;if(S.seen[sel]&&S.loc===sel)city(sel);else home()});if($('#ou'))$('#ou').onclick=function(){story('outro','a',stampBook)}}
@@ -237,10 +241,16 @@ function again(){var K=Object.keys(S.miss).filter(function(k){return build(k)});
  if(K.length){pager($('#pg1'),K.map(function(k){var q=build(k);return row(q.hz,q.py,q.c.ko+' · '+q.ko,q.npc)}),1,96);$('#go').onclick=function(){run(shuf(K).slice(0,10),{quit:again_,end:again_})}}}
 function again_(){again()}
 /* ---------- 메뉴 ---------- */
-function menu(){var w=sheet('<h2>설정</h2><div class="set"><span>병음 보기</span><button class="sw'+(S.py?' on':'')+'" type="button" id="m1" role="switch" aria-checked="'+S.py+'" aria-label="병음 보기"></button></div><div class="set"><span>효과음</span><button class="sw'+(S.mute?'':' on')+'" type="button" id="m2" role="switch" aria-checked="'+!S.mute+'" aria-label="효과음"></button></div><div class="set"><span>말 빠르기</span><div class="seg sm">'+[[.7,'천천히'],[1,'보통'],[1.2,'빠르게']].map(function(r){return'<button type="button" data-r="'+r[0]+'" aria-pressed="'+(S.rate===r[0])+'">'+r[1]+'</button>'}).join('')+'</div></div><button class="secondary" type="button" id="m3">첫 이야기 다시 보기</button><a class="secondary" href="'+CULTURE_CONFIG.appUrl+'">덩이 중국어 앱 열기</a><button class="lnk" type="button" id="m4">여행 기록 지우고 처음부터</button><button class="primary" type="button" id="mx">닫기</button>');
+function songName(){var g=SONGS[BGM.now()];return g?'<b lang="zh-CN">'+g[0]+'</b> '+g[1]+' · '+g[2]+' 민요':'곧 나와요'}
+function songs(){var w=sheet('<h2>중국 민요 고르기</h2><div class="pgh sgs" id="sgp"></div><button class="primary" type="button" id="sx">닫기</button>'),K=Object.keys(SONGS),p=BGM.picked();w.classList.add('tall');
+ pager($('#sgp',w),['<button type="button" class="srow'+(p?'':' on')+'" data-g=""><b>도시에 맞게</b><small>가는 곳마다 그 고장 노래가 나와요</small></button>'].concat(K.map(function(k){var g=SONGS[k];return'<button type="button" class="srow'+(p===k?' on':'')+'" data-g="'+k+'"><b><span lang="zh-CN">'+g[0]+'</span> '+g[1]+'</b><small>'+g[2]+' 민요</small></button>'})),1,58,p?K.indexOf(p)+1:0);
+ $('#sgp',w).addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;S.song=b.dataset.g;S.bgm=true;save();BGM.on(true);BGM.pick(S.song);$$('.srow',w).forEach(function(x){x.classList.toggle('on',x===b)})});$('#sx',w).onclick=function(){w.remove();menu()}}
+function menu(){var w=sheet('<h2>설정</h2><div class="set"><span>병음 보기</span><button class="sw'+(S.py?' on':'')+'" type="button" id="m1" role="switch" aria-checked="'+S.py+'" aria-label="병음 보기"></button></div><div class="set"><span>효과음</span><button class="sw'+(S.mute?'':' on')+'" type="button" id="m2" role="switch" aria-checked="'+!S.mute+'" aria-label="효과음"></button></div><div class="set"><span>배경음악</span><button class="sw'+(S.bgm!==false?' on':'')+'" type="button" id="m5" role="switch" aria-checked="'+(S.bgm!==false)+'" aria-label="배경음악"></button></div><button class="songb" type="button" id="m6">♪ <span>'+songName()+'</span>'+I.back+'</button><div class="set"><span>말 빠르기</span><div class="seg sm">'+[[.7,'천천히'],[1,'보통'],[1.2,'빠르게']].map(function(r){return'<button type="button" data-r="'+r[0]+'" aria-pressed="'+(S.rate===r[0])+'">'+r[1]+'</button>'}).join('')+'</div></div><div class="btns eq"><button class="secondary" type="button" id="m3">첫 이야기</button><a class="secondary" href="'+CULTURE_CONFIG.appUrl+'">덩이 중국어 앱</a></div><button class="lnk" type="button" id="m4">여행 기록 지우고 처음부터</button><button class="primary" type="button" id="mx">닫기</button>');
  function re(){save();apply();w.remove();menu()}
+ $('#m5',w).onclick=function(){S.bgm=S.bgm===false;re()};$('#m6',w).onclick=function(){w.remove();songs()};
  $('#m1',w).onclick=function(){S.py=!S.py;re()};$('#m2',w).onclick=function(){S.mute=!S.mute;re()};$$('[data-r]',w).forEach(function(b){b.onclick=function(){S.rate=+b.dataset.r;re();SAY('慢慢来')}});$('#m3',w).onclick=function(){story('intro','a',home)};$('#mx',w).onclick=function(){w.remove()};
- $('#m4',w).onclick=function(e){if(e.target.dataset.y){S={loc:'home',seen:{},steps:{},stamps:{},miss:{},mine:{},py:S.py,rate:S.rate,mute:S.mute,intro:false,outro:false};save();sel=null;home()}else{e.target.dataset.y=1;e.target.textContent='도장까지 모두 지워져요. 한 번 더 누르면 지워요'}};
+ $('#m4',w).onclick=function(e){if(e.target.dataset.y){S={loc:'home',seen:{},steps:{},stamps:{},miss:{},mine:{},py:S.py,rate:S.rate,mute:S.mute,bgm:S.bgm,song:S.song,intro:false,outro:false};save();sel=null;home()}else{e.target.dataset.y=1;e.target.textContent='도장까지 모두 지워져요. 한 번 더 누르면 지워요'}};
  w.onclick=function(e){if(e.target===w)w.remove()}}
+if(S.song&&SONGS[S.song])BGM.pick(S.song);
 start();
 })();

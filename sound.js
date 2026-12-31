@@ -15,15 +15,16 @@ var voices=[];function load(){try{voices=speechSynthesis.getVoices().filter(func
 function male(v){return/yunxi|yunyang|yunjian|kangkang|li-?mu|云/i.test(v.name)}
 function device(t,vo,end){var npc=vo==='yunxi';try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';var m=voices.find(male),f=voices.find(function(v){return!male(v)&&v.localService})||voices.find(function(v){return!male(v)})||voices[0],v=npc?(m||f):f;if(v)u.voice=v;u.pitch=npc&&!(m&&v===m)?.72:vo==='xiaoyi'?.94:1.08;u.rate=(window.RATE||1)*.92;u.onend=u.onerror=end;window.__u=u;speechSynthesis.speak(u)}catch(e){end()}}
 var cur=null;
-function stop(){token++;AU.pause();try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}if(cur)cur.classList.remove('on');cur=null}
-window.SAY=function(text,o){o=o||{};var t=String(text).replace(/^…+\s*|…+$/g,'').trim();stop();var me=token,v=o.npc||'xiaoxiao',done=false,played=false;if(o.btn){cur=o.btn;cur.classList.add('on')}
- return new Promise(function(ok){function end(){if(done)return;done=true;clearTimeout(cap);clearTimeout(late);if(me===token&&cur){cur.classList.remove('on');cur=null}ok(me===token)}
+function stop(){token++;AU.pause();try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}if(cur)cur.classList.remove('on');cur=null;clearTimeout(dk);dk=setTimeout(function(){window.BGM&&BGM.duck(false)},450)}
+var dk=0;
+window.SAY=function(text,o){o=o||{};var t=String(text).replace(/^…+\s*|…+$/g,'').trim();stop();clearTimeout(dk);window.BGM&&BGM.duck(true);var me=token,v=o.npc||'xiaoxiao',done=false,played=false;if(o.btn){cur=o.btn;cur.classList.add('on')}
+ return new Promise(function(ok){function end(){if(done)return;done=true;clearTimeout(cap);clearTimeout(late);if(me===token&&cur){cur.classList.remove('on');cur=null}if(me===token){clearTimeout(dk);dk=setTimeout(function(){window.BGM&&BGM.duck(false)},450)}ok(me===token)}
   function dev(){if(me!==token)return end();played=true;device(t,v,end)}
   var cap=setTimeout(end,2500+t.length*520/(window.RATE||1)),late=setTimeout(function(){if(!played)dev()},1500);
   find(v,t).then(function(b){clearTimeout(late);if(me!==token||played)return;played=true;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);AU.src=url;AU.playbackRate=window.RATE||1;AU.onended=end;AU.onerror=dev;AU.play().catch(dev)},function(){clearTimeout(late);if(!played)dev()})})};
 SAY.stop=stop;
 // 아이폰: 첫 터치에서 소리를 열어 둠
-addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}ac()},{once:true,capture:true});
+addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}ac();window.BGM&&BGM.open(A)},{once:true,capture:true});
 var A=null;function ac(){try{A=A||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended')A.resume()}catch(e){}return A}
 var FXS={ok:[[660,0,.12],[880,.1,.2]],no:[[330,0,.14],[277,.12,.2]],tap:[[520,0,.05]],go:[[440,0,.1],[554,.1,.1],[660,.2,.22]],stamp:[[140,0,.16],[784,.18,.14],[988,.3,.14],[1318,.42,.34]]};
 window.FX=function(n){if(window.MUTE||!A)return;FXS[n].forEach(function(q){var o=A.createOscillator(),g=A.createGain(),t=A.currentTime+q[1];o.type=n==='no'?'sine':'triangle';o.frequency.value=q[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+q[2]);o.connect(g).connect(A.destination);o.start(t);o.stop(t+q[2]+.03)})};

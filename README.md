@@ -39,6 +39,9 @@ Azure 세 목소리를 써요. 덩이와 낱말은 샤오샤오, 여자와 왕 �
 
 `curl -fsSL https://raw.githubusercontent.com/Jindam1799/deongi_chinese_ko_culture/main/tools/ses_mac.py -o /tmp/deongi_culture.py && python3 /tmp/deongi_culture.py`
 
+## 배경음악
+옛 중국 민요 열여섯 곡. 지도에서는 네 곡이 차례로, 도시에서는 그 고장의 노래가 나오고 말소리가 나오면 작아져요. 노래 이름과 도시 짝은 `data/songs.js`, 소리는 `tools/music.py`가 만들어요(`molihua·wuxijing·zizhudiao·mengjiangnu·fengyang`은 덩이 중국어 앱의 음악). 새 도시는 `data/cities.js`에 `song:"molihua"`처럼 적을 수 있어요. 작곡가가 있는 노래는 넣지 않아요.
+
 ## 앱에 넣을 때
 - 기록은 `localStorage`의 `deongiCNculture1` 하나만 써요.
 - `config.js`의 `voiceApp`을 `'audio'`로 바꾸고, 출시할 때 `index.html`의 `noindex` 줄을 지워요.
