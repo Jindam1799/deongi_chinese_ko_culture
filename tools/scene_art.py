@@ -24,16 +24,16 @@ with sync_playwright() as p:
     src = open(os.path.join(APP, 'beijing.js'), encoding='utf8').read().replace('window.BEIJING={', 'window.BJALL={tezgah:tezgah,kus:kus,sogut:sogut,kafes:kafes,bi:bisikletli,sk:skuter,sl:samlun,k1:k1,YRM:YRM};window.BEIJING={')
     pg.route('**/beijing.js*', lambda r: r.fulfill(body=src, content_type='text/javascript; charset=utf-8'))
     pg.goto(f'http://127.0.0.1:{srv.server_port}/'); pg.wait_for_function('window.BEIJING&&window.MANZARA'); pg.wait_for_timeout(1500)
-    for f in ('data/cities.js', 'data/map.js', 'geo.js', 'tools/props_art.js', 'tools/small_art.js', 'tools/scene_art.js'): pg.add_script_tag(path=os.path.join(ROOT, f))
+    for f in ('data/cities.js', 'data/map.js', 'geo.js', 'tools/props_art.js', 'tools/small_art.js', 'tools/prov_art.js', 'tools/scene_art.js'): pg.add_script_tag(path=os.path.join(ROOT, f))
     pg.evaluate("document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{animation:none!important;transition:none!important}html,body{background:transparent!important;overflow:visible!important}#Z{position:fixed;left:0;top:0;line-height:0}#Z svg{display:block}</style>');document.body.innerHTML='<div id=Z></div>'")
     # 앱의 다른 그림이 움직이며 끼어들지 않게 멈춤
     pg.evaluate('for(let i=0;i<99999;i++){clearInterval(i);clearTimeout(i)}')
-    for kind, fn, pre, q in (('scenes', 'scene', 's-', 84), ('icons', 'icon', 'i-', 88), ('npcs', 'npc', 'p-', 90), ('sprites', 'sprite', 'x-', 90), ('fronts', 'front', 'f-', 86)):
+    for kind, fn, pre, q in (('scenes', 'scene', 's-', 84), ('icons', 'icon', 'i-', 88), ('npcs', 'npc', 'p-', 90), ('sprites', 'sprite', 'x-', 90), ('fronts', 'front', 'f-', 86), ('pics', 'pic', 'd-', 84), ('provs', 'prov', 'v-', 88)):
         for k in pg.evaluate(f'ART.{kind}'):
-            if only and k not in only: continue
+            if only and k not in only and pre + k not in only: continue
             pg.evaluate(f'document.getElementById("Z").innerHTML=ART.{fn}({k!r})')
             im = Image.open(io.BytesIO(pg.locator('#Z > svg').screenshot(omit_background=True)))
-            im = bitir(im.convert('RGB')) if kind == 'scenes' else im.convert('RGBA'); f = os.path.join(out, pre + k + '.webp'); im.save(f, quality=q, method=6)
+            im = bitir(im.convert('RGB')) if kind in ('scenes', 'pics') else im.convert('RGBA'); f = os.path.join(out, pre + k + '.webp'); im.save(f, quality=q, method=6)
             print(pre + k, im.size, os.path.getsize(f) // 1024, 'KB')
     # 소품 크기표
     box = pg.evaluate('Object.fromEntries(ART.sprites.map(k=>[k,ART.box(k)]))')

@@ -1,5 +1,6 @@
 /* © 2026 JINDAM LANGUAGE LAB (WONJU) · 덩이의 중국 한 바퀴
- * 화면: 지도(home) · 여행(travel) · 이야기(story) · 도시(city) · 만나기 · 늘리기 · 대화 · 내 문장 · 퀴즈 · 1초 툭 · 도장첩 · 덩어리장 · 다시 만나기 */
+ * 아래 메뉴: 홈(성 지도 home → 성 자세히 prov) · 배우기(learn) · 여행팁(tips) · 중국 한 바퀴(도장첩 · 덩어리장)
+ * 화면: 여행(travel) · 이야기(story) · 도시(city) · 만나기 · 늘리기 · 대화 · 내 문장 · 퀴즈 · 1초 툭 · 도장첩 · 덩어리장 · 다시 만나기 */
 (function(){
 'use strict';
 var C=window.CITIES,ST=window.STORY,app=document.getElementById('app'),BY={};C.forEach(function(c){BY[c.id]=c});
@@ -16,6 +17,7 @@ function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(
 function ro(w){var j=(w.charCodeAt(w.length-1)-44032)%28;return w+(j&&j!==8?'으로':'로')}
 function svg(d){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
 var I={spk:'<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 9.3c0-.8.6-1.4 1.4-1.4h2.6l4.5-3.5c.9-.7 2.1-.1 2.1 1v13.2c0 1.1-1.2 1.7-2.1 1l-4.5-3.5H4.8c-.8 0-1.4-.6-1.4-1.4z" fill="currentColor"/><path class="w1" d="M16.7 9.3c1.5 1.5 1.5 3.900 0 5.4"/><path class="w2" d="M19.3 6.7c2.9 2.9 2.9 7.700 0 10.6"/></svg>',
+ home:svg('M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10M10 19.500v-5h4v5'),learn:svg('M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-1-2V7a2 2 0 0 1 1-2zM20 9.500a2 2 0 0 1 1 2V16a2 2 0 0 1-1 2v2.500L17 18h-5'),tips:svg('M9 18h6M10 21h4M8.500 15c-1.800-1.300-3-3-3-5.300a6.500 6.500 0 0 1 13 0c0 2.300-1.200 4-3 5.300z'),trip:svg('M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 1 0 0-17M15.500 8.500l-2 5-5 2 2-5z'),
  x:svg('M6 6l12 12M18 6L6 18'),back:svg('M15 5l-7 7 7 7'),menu:svg('M4 7h16M4 12h16M4 17h16'),map:svg('M3.500 6.500L9 4l6 2.500 5.500-2.500v13.500L15 20l-6-2.500L3.500 20zM9 4v13.500M15 6.500V20'),
  stamp:svg('M5 20.500h14M6 17v-2.500a1.500 1.500 0 0 1 1.500-1.500H10c.6-2-1.500-3.500-1.500-6a3.500 3.500 0 0 1 7 0c0 2.500-2.100 4-1.500 6h2.500a1.500 1.500 0 0 1 1.500 1.500V17z'),book:svg('M12 6.500C10 4.800 7 4.300 3.500 4.800V18.500C7 18 10 18.500 12 20.200C14 18.500 17 18 20.500 18.500V4.800C17 4.300 14 4.800 12 6.500zM12 6.500V20'),
  again:svg('M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.800 3.500v4.300h-4.300'),all:svg('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'),ok:svg('M5 12.500l4.500 4.500L19 7.500'),play:svg('M8 5.500v13l10.500-6.500z'),plus:svg('M12 5v14M5 12h14'),minus:svg('M5 12h14')};
@@ -55,9 +57,11 @@ function pager(host,items,cols,rowH,at){var page=0,per=1,pages=1;host.classList.
  function go(d){if(page+d<0||page+d>=pages)return;page+=d;FX('tap');draw()}
  $$('button',n).forEach(function(b){b.onclick=function(){go(+b.dataset.p)}});swipe(g,go);lay(at);onsize=function(){if(host.isConnected)lay(page*per)}}
 function swipe(el,f){var x=null,y=0;el.addEventListener('pointerdown',function(e){x=e.clientX;y=e.clientY});el.addEventListener('pointerup',function(e){if(x==null)return;var d=e.clientX-x;x=null;if(Math.abs(d)>44&&Math.abs(d)>Math.abs(e.clientY-y)*1.4){el.addEventListener('click',function(c){c.stopPropagation();c.preventDefault()},{capture:true,once:true});setTimeout(function(){f(d<0?1:-1)},0)}})}
-function tabs(on){var n=Object.keys(S.miss).length;return'<nav class="tabbar">'+[['map','지도'],['stamp','도장첩'],['book','덩어리장'],['again','다시 만나기']].map(function(t){return'<button type="button" data-tab="'+t[0]+'" class="'+(t[0]===on?'on':'')+(t[0]==='again'&&n?' dot':'')+'"'+(t[0]===on?' aria-current="page"':'')+'>'+I[t[0]]+'<span>'+t[1]+'</span></button>'}).join('')+'</nav>'}
+function tabs(on){var n=Object.keys(S.miss).length;return'<nav class="tabbar">'+[['home','홈'],['learn','배우기'],['tips','여행팁'],['trip','중국 한 바퀴']].map(function(t){return'<button type="button" data-tab="'+t[0]+'" class="'+(t[0]===on?'on':'')+(t[0]==='learn'&&n?' dot':'')+'"'+(t[0]===on?' aria-current="page"':'')+'>'+I[t[0]]+'<span>'+t[1]+'</span></button>'}).join('')+'</nav>'}
+function seg2(on){return'<div class="seg" role="group">'+[['stamp','도장첩'],['book','덩어리장']].map(function(t){return'<button type="button" data-tab="'+t[0]+'" aria-pressed="'+(t[0]===on)+'">'+t[1]+'</button>'}).join('')+'</div>'}
+var trip='stamp';
 function top(){return'<header class="top"><div class="brandL" role="img" aria-label="덩이">'+DLOGO+'</div><b class="slog">중국 한 바퀴</b><button class="hmenu" type="button" data-menu aria-label="메뉴">'+I.menu+'</button></header>'}
-app.addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(t){FX('tap');({map:home,stamp:stampBook,book:chunkBook,again:again})[t.dataset.tab]()}if(e.target.closest('[data-menu]'))menu()});
+app.addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(t){FX('tap');({home:home,learn:learn,tips:tips,trip:function(){trip==='book'?chunkBook():stampBook()},stamp:stampBook,book:chunkBook,again:again})[t.dataset.tab]()}if(e.target.closest('[data-menu]'))menu()});
 function sheet(html){var w=document.createElement('div');w.className='sheet-wrap';w.innerHTML='<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';app.appendChild(w);return w}
 
 /* ---------- 첫 화면 ---------- */
@@ -65,25 +69,54 @@ function start(){
  show('<div class="splash" id="sp"><div class="stbg">'+pic('home')+'</div><div class="sptx"><div class="splogo" role="img" aria-label="덩이">'+DLOGO+'</div><div class="spt"><b>중국 한 바퀴</b><span>'+N+'개 도시</span></div><p>덩어리로 익히면, 중국어가 툭!</p><button class="spgo" type="button">'+(S.intro?'이어서 여행하기':'화면을 눌러 시작하기')+'</button></div><div class="spdg">'+dg('bob')+'</div><small class="spc">© 2026 JINDAM LANGUAGE LAB (WONJU)</small></div>','bleed');
  $('#sp').onclick=function(){FX('go');home()};
 }
-/* ---------- 지도 ---------- */
-var sel=null;
+/* ---------- 홈: 성(省) 지도 ---------- */
+var sel=null,psel=null,PB={};PROV.forEach(function(p){PB[p.id]=p});
+function im0(n,c){return'<img class="'+(c||'')+'" src="art/'+n+'.webp" alt="">'}
+function size(a){var k=a/10.04;return k>=1.4?'대한민국의 약 '+(k<3?k.toFixed(1).replace('.0',''):Math.round(k))+'배':k>=.75?'대한민국과 비슷':a<.05?'아주 작은 도시':'대한민국의 약 '+Math.round(1/k)+'분의 1'}
 function home(){
  if(!S.intro)return story('intro','a',function(){S.intro=true;save();home()});
- var nx=nextCity();sel=sel&&BY[sel]?sel:(nx||(BY[S.loc]?S.loc:C[0].id));
- show('<div class="map" id="map"></div><div class="hud"><div class="brandL" role="img" aria-label="덩이">'+DLOGO+'</div><button class="mchip" type="button" data-tab="stamp">'+I.stamp+'<b>'+Object.keys(S.stamps).length+'</b> / '+N+'</button><button class="icon" type="button" id="za" aria-label="지도 전체 보기">'+I.all+'</button><button class="icon" type="button" data-menu aria-label="설정">'+I.menu+'</button></div><div class="dock"><div class="pick" id="pk"></div>'+tabs('map')+'</div>','home bleed');
+ show('<div class="map pmap" id="map"></div><div class="hud"><div class="brandL" role="img" aria-label="덩이">'+DLOGO+'</div><button class="icon" type="button" id="za" aria-label="지도 전체 보기">'+I.all+'</button><button class="icon" type="button" data-menu aria-label="설정">'+I.menu+'</button></div><div class="dock"><div id="pk"></div>'+tabs('home')+'</div>','home bleed');
  BGM.set(MAPSONGS);
- var mv=MapView($('#map'),{pad:function(){var d=$('.dock');return d?d.offsetHeight:0},pick:function(id){FX('tap');pick(id)}}),pk=$('#pk');
- function card(d){var c=BY[sel],n=nstep(sel),here=S.loc===sel&&S.seen[sel],km=kmOf(S.loc,sel),i=C.indexOf(c);
-  pk.innerHTML='<button class="icon arw" type="button" data-d="-1" aria-label="앞 도시"'+(i?'':' disabled')+'>'+I.back+'</button><div class="pin1 '+(d>0?'fr':d<0?'fl':'')+'"><div class="cpic">'+pic(sel)+'</div><div class="cinfo"><div class="cname"><b>'+c.ko+'</b><span lang="zh-CN">'+c.hz+'</span></div><p>'+esc(c.sit||c.sub)+'</p><span class="dots" role="img" aria-label="6단계 중 '+n+'단계 했어요">'+STEPS.map(function(s){return'<i class="'+(done(sel,s[0])?'f':'')+'"></i>'}).join('')+'</span></div>'+(S.stamps[sel]?seal(c):'')+'</div><button class="icon arw fwd" type="button" data-d="1" aria-label="다음 도시"'+(i<N-1?'':' disabled')+'>'+I.back+'</button><button class="primary go" type="button" data-go="'+sel+'">'+(here?'들어가기':km?'덩이와 출발! <small>'+km.toLocaleString()+'km</small>':'덩이와 출발!')+'</button>';
-  $$('[data-d]',pk).forEach(function(b){b.onclick=function(){step(+b.dataset.d)}});$('[data-go]',pk).onclick=function(){FX('go');if(here)city(sel);else travel(sel)}}
- function step(d){var c=C[C.indexOf(BY[sel])+d];if(c){FX('tap');pick(c.id,d)}}
- function st(){mv.mark({stamps:S.stamps,next:nx,sel:sel,loc:S.loc})}
- function pick(id,d){hold();sel=id;st();mv.focus(id,650);card(d||0)}
- mv.put(S.loc);card(0);mv.jump(null);st();swipe(pk,step);
- var ft=setTimeout(function(){mv.focus(sel,1500)},1400);function hold(){clearTimeout(ft)}
- view=function(){hold();mv.finish()};
- $('#map').addEventListener('pointerdown',hold);$('#za').onclick=function(){hold();mv.whole()};
+ var reg='',pk=$('#pk'),mv=PMapView($('#map'),{top:function(){var h=$('.hud');return h?h.offsetTop+h.offsetHeight:0},pad:function(){var d=$('.dock');return d?d.offsetHeight:0},pick:function(id){hold();if(id)pick(id);else if(psel)close()}});
+ function rows(){pk.className='regs';pk.innerHTML='<p class="lead ce">가고 싶은 성을 눌러 보세요</p><div class="rg8">'+[['','전체','#fff']].concat(Object.keys(REGION).map(function(k){return[k].concat(REGION[k])})).map(function(r){return'<button type="button" data-r="'+r[0]+'" aria-pressed="'+(r[0]===reg)+'" style="--c:'+r[2]+'">'+r[1]+'</button>'}).join('')+'</div>';
+  $$('[data-r]',pk).forEach(function(b){b.onclick=function(){hold();FX('tap');reg=b.dataset.r;rows();mv.region(reg)}})}
+ function pick(id){FX('tap');psel=id;reg='';var p=PB[id];pk.className='pcard';pk.innerHTML='<div class="pin1"><button class="pico" type="button" data-v aria-label="'+p.ko+' 자세히 보기">'+im0(p.ic)+'</button><div class="cinfo"><div class="cname"><b>'+(/자치구/.test(p.ko)?p.nm:p.ko)+'</b><span lang="zh-CN">'+p.hz.replace(/(壮族|回族|维吾尔)?自治区/,'')+'</span></div><p>'+esc(p.one)+'</p></div><button class="icon" type="button" id="pc" aria-label="닫기">'+I.x+'</button></div><div class="btns"><button class="secondary" type="button" data-say="'+p.hz+'" aria-label="듣기">'+I.spk+'</button><button class="primary" type="button" data-v>'+(p.it?'자세히 보기':'살짝 보기')+'</button></div>';
+  $('#pc').onclick=function(){FX('tap');close()};$$('[data-v]',pk).forEach(function(b){b.onclick=function(){FX('go');prov(id)}});mv.region('',0);mv.size();mv.sel(id)}
+ function close(){psel=null;rows();mv.size();mv.sel(null);mv.near(600)}
+ var ft=0;function hold(){clearTimeout(ft)}
+ rows();mv.size();mv.jump(560,548,mv.minZ);if(psel)pick(psel);else ft=setTimeout(function(){mv.near(1300)},1100);
+ view=function(){hold();mv.stop()};$('#map').addEventListener('pointerdown',hold);$('#za').onclick=function(){hold();FX('tap');psel=null;reg='';rows();mv.size();mv.sel(null);mv.region('')};
 }
+/* 성 자세히: 한눈에(큰 풍경 + 정보 + 그림) · 지도에서 */
+function prov(id,m){
+ var p=PB[id],i=PROV.indexOf(p),c=(p.city||[]).map(function(k){return BY[k]});psel=id;
+ show('<div class="phead"><button class="icon" id="bk" type="button" aria-label="지도로">'+I.back+'</button><div class="ptt"><h1>'+p.ko+' <span lang="zh-CN">'+p.hz+'</span></h1><span class="py">'+p.py+'</span></div>'+say(p.hz)+'</div><div class="seg" role="group"><button type="button" data-m="0" aria-pressed="'+!m+'">한눈에 보기</button><button type="button" data-m="1" aria-pressed="'+!!m+'">지도에서 보기</button></div><div class="pbody" id="pb"></div><div class="btns pnv"><button class="icon" type="button" data-d="-1" aria-label="앞 성">'+I.back+'</button>'+(c.length?c.map(function(x){return'<button class="primary" type="button" data-c="'+x.id+'">'+x.ko+(c.length>1?' 여행':' 여행하며 배우기')+'</button>'}).join(''):'<span class="pnote">이 성의 여행 이야기는 준비 중이에요</span>')+'<button class="icon fwd" type="button" data-d="1" aria-label="다음 성">'+I.back+'</button></div>','prov');
+ var b=$('#pb');
+ if(m){b.innerHTML='<div class="onem" id="om"></div><p class="lead ce">'+(p.it?'동그란 그림을 누르면 자세히 볼 수 있어요':'★ 는 중심 도시예요')+'</p>';POne($('#om'),p,function(k){item(id,k)})}
+ else b.innerHTML='<div class="phero'+(p.hero?' h-'+p.hero:' flat')+'" style="--c:'+REGION[p.r][1]+'">'+(p.hero?im0('s-'+p.hero,'scn')+((window.FRONTS||[]).indexOf(p.hero)>=0?im0('f-'+p.hero,'scn'):''):im0(p.ic,'hic'))+dg('bob')+'</div><p class="pone">'+esc(p.one)+'</p><div class="pfacts"><div class="shp">'+PSHAPE(p)+'</div><dl><div><dt>중심 도시</dt><dd>'+p.cap[0]+' <span lang="zh-CN">'+p.cap[1]+'</span></dd></div><div><dt>줄인 이름</dt><dd><span lang="zh-CN">'+p.s+'</span></dd></div><div><dt>넓이</dt><dd>'+size(p.a)+'</dd></div></dl></div>'+(p.it?'<div class="pits">'+p.it.map(function(t,k){return'<button type="button" data-it="'+k+'">'+im0('d-'+id+(k+1))+'<b>'+t[0]+'</b></button>'}).join('')+'</div>':'<div class="psoon"><b>자세한 그림은 준비 중이에요</b></div>');
+ if(!m)$$('[data-it]',b).forEach(function(x){x.onclick=function(){item(id,+x.dataset.it)}});
+ $('#bk').onclick=home;$$('.seg [data-m]').forEach(function(x){x.onclick=function(){FX('tap');prov(id,+x.dataset.m)}});$$('[data-d]').forEach(function(x){x.onclick=function(){FX('tap');prov(PROV[(i+ +x.dataset.d+PROV.length)%PROV.length].id,m)}});$$('[data-c]').forEach(function(x){x.onclick=function(){go1(x.dataset.c)}});
+}
+function item(id,k){var p=PB[id],w=sheet('');w.classList.add('pit');FX('tap');
+ function draw(){var t=p.it[k],e=t[4];endTurn();$('.sheet',w).innerHTML='<div class="pbig">'+im0('d-'+id+(k+1))+'<button class="icon" type="button" id="ix" aria-label="닫기">'+I.x+'</button></div><div class="fitb"><div class="fi"><div class="ptn"><div><b>'+t[0]+'</b>'+hzpy(t[1],t[2])+'</div>'+say(t[1],0,1)+'</div><p class="ptx">'+esc(t[3])+'</p><div class="pch"><small>짝꿍 덩어리</small><div class="pcr"><div>'+hzpy(e[0],e[1],'lgz')+'<span class="ko">'+e[2]+'</span></div><button class="say" type="button" id="es" aria-label="듣고 따라 말하기">'+I.spk+'</button></div>'+REP+'</div></div></div><div class="btns eq"><button class="secondary" type="button" data-k="-1">이전 그림</button><button class="primary" type="button" data-k="1">다음 그림</button></div>';
+  $('#ix',w).onclick=x;$('#es',w).onclick=function(){endTurn();echo(e[0],{btn:$('#es',w)},w)};$$('[data-k]',w).forEach(function(b){b.onclick=function(){SAY.stop();FX('tap');k=(k+ +b.dataset.k+p.it.length)%p.it.length;draw()}})}
+ function x(){SAY.stop();endTurn();w.remove()}
+ w.onclick=function(e){if(e.target===w)x()};draw()}
+/* ---------- 배우기: 이어서 하기 + 도시 목록 ---------- */
+function go1(id){FX('go');sel=id;if(S.loc===id&&S.seen[id])city(id);else travel(id)}
+function dots(id){var n=nstep(id);return'<span class="dots" role="img" aria-label="6단계 중 '+n+'단계 했어요">'+STEPS.map(function(s){return'<i class="'+(done(id,s[0])?'f':'')+'"></i>'}).join('')+'</span>'}
+function learn(){BGM.set(MAPSONGS);var nx=(BY[S.loc]&&nstep(S.loc)<6&&!S.stamps[S.loc]?S.loc:nextCity())||C[0].id,c=BY[nx],n=Object.keys(S.miss).filter(function(k){return build(k)}).length,km=kmOf(S.loc,nx),at=S.loc===nx&&S.seen[nx],j=STEPS.find(function(s){return!done(nx,s[0])});
+ show(top()+'<button class="lnow" type="button" id="nw"><span class="cpic">'+pic(nx)+dg('bob')+'</span><span class="lnt"><small>'+(at?'이어서 하기':'다음 여행')+'</small><b>'+c.ko+' <span lang="zh-CN">'+c.hz+'</span></b><em>'+(at&&j?j[1]:km?'덩이와 출발! '+km.toLocaleString()+'km':'덩이와 출발!')+'</em>'+dots(nx)+'</span>'+I.back+'</button><div class="hrow"><h2 class="hph">여행지에서 배우기</h2><button class="gchip'+(n?' hot':'')+'" type="button" data-tab="again">다시 만나기'+(n?' <b>'+n+'</b>':'')+'</button></div><div class="pgh" id="pg1"></div>'+tabs('learn'));
+ $('#nw').onclick=function(){go1(nx)};
+ pager($('#pg1'),C.map(function(c){return'<button type="button" class="lcell" data-c="'+c.id+'"><span class="cpic">'+pic(c.id)+'</span><span class="lct"><b>'+c.ko+'</b>'+dots(c.id)+'</span>'+(S.stamps[c.id]?seal(c):'')+'</button>'}),app.clientWidth>600?3:2,112,0);
+ $('#pg1').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b)go1(b.dataset.c)})}
+/* ---------- 여행팁 ---------- */
+function tips(){BGM.set(MAPSONGS);show(top()+'<h2 class="hph">여행팁</h2><div class="pgh" id="pg1"></div>'+tabs('tips'));
+ pager($('#pg1'),TIPS.map(function(t,i){var n=t[0];return'<button type="button" class="tcell" data-t="'+i+'"><img src="art/x-'+n+'.webp" alt=""><b>'+t[1]+'</b><small>'+t[2]+'</small></button>'}),3,165,0);
+ $('#pg1').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b)tip(+b.dataset.t)})}
+function tip(k){var t=TIPS[k],n=t[0],w;FX('tap');w=sheet('<div class="thd"><img src="art/x-'+n+'.webp" alt=""><div><h2>'+t[1]+'</h2><small>'+t[2]+'</small></div><button class="icon" type="button" id="ix" aria-label="닫기">'+I.x+'</button></div><div class="fitb"><div class="fi"><ul class="tul">'+t[3].map(function(x){return'<li>'+I.ok+'<span>'+x+'</span></li>'}).join('')+'</ul><small class="tlb">이 말이면 통해요</small>'+t[4].map(function(x,i){return'<div class="pch" data-e="'+i+'"><div class="pcr"><div>'+hzpy(x[0],x[1],'lgz')+'<span class="ko">'+x[2]+'</span></div><button class="say" type="button" aria-label="듣고 따라 말하기">'+I.spk+'</button></div>'+REP+'</div>'}).join('')+'</div></div>');w.classList.add('pit','tp');
+ function x(){SAY.stop();endTurn();w.remove()}$('#ix',w).onclick=x;w.onclick=function(e){if(e.target===w)x()};
+ $$('[data-e]',w).forEach(function(b){var z=t[4][+b.dataset.e][0];$('.say',b).onclick=function(){endTurn();$$('.turn',w).forEach(function(q){q.className='turn one'});echo(z,{btn:$('.say',b)},b)}})}
 function travel(id){
  var c=BY[id],s=tale(id),from=S.loc,ride=s.ride,km=kmOf(from,id);
  // 차례대로가 아니면 거리로 탈것을 고름
@@ -114,10 +147,10 @@ function city(id){
  S.loc=id;S.seen[id]=1;save();sel=id;
  var c=BY[id],nx=STEPS.find(function(s){return!done(id,s[0])});
  tune(id);
- show('<div class="cscene">'+pic(id)+'<img class="cnp" src="art/p-'+ART(id)+'.webp" alt=""><div class="cbdg">'+dg('bob')+'</div></div><div class="hud"><button class="icon" id="bk" type="button" aria-label="지도로">'+I.map+'</button><h1 class="ctt">'+c.ko+' <span lang="zh-CN">'+c.hz+'</span></h1>'+(S.stamps[id]?seal(c):'')+'</div><div class="cplay"><button class="gchip" data-st="a" type="button">'+I.play+'도착 이야기</button>'+(S.stamps[id]?'<button class="gchip" data-st="z" type="button">'+I.play+'해결 이야기</button>':'')+'</div><div class="dock cd"><div class="hero">'+say(c.hero[0],0,1)+'<div>'+hzpy(esc(c.hero[0]),c.hero[1])+'</div></div><div class="tilesg">'+STEPS.map(function(s,i){var f=done(id,s[0]);return'<button class="stp6'+(nx===s?' cur':'')+(f?' f':'')+'" type="button" data-s="'+s[0]+'" aria-label="'+s[1]+(f?', 했어요':'')+'">'+svg(s[3])+'<b>'+s[2]+'</b>'+(f?'<i>'+I.ok+'</i>':'')+'</button>'}).join('')+'</div><button class="primary" id="nx" type="button">'+(nx?nx[1]:'다음 도시로')+'</button></div>','city bleed');
- $('#bk').onclick=home;$$('[data-st]').forEach(function(b){b.onclick=function(){story(id,b.dataset.st,function(){city(id)})}});
+ show('<div class="cscene">'+pic(id)+'<img class="cnp" src="art/p-'+ART(id)+'.webp" alt=""><div class="cbdg">'+dg('bob')+'</div></div><div class="hud"><button class="icon" id="bk" type="button" aria-label="배우기로">'+I.back+'</button><h1 class="ctt">'+c.ko+' <span lang="zh-CN">'+c.hz+'</span></h1>'+(S.stamps[id]?seal(c):'')+'</div><div class="cplay"><button class="gchip" data-st="a" type="button">'+I.play+'도착 이야기</button>'+(S.stamps[id]?'<button class="gchip" data-st="z" type="button">'+I.play+'해결 이야기</button>':'')+'</div><div class="dock cd"><div class="hero">'+say(c.hero[0],0,1)+'<div>'+hzpy(esc(c.hero[0]),c.hero[1])+'</div></div><div class="tilesg">'+STEPS.map(function(s,i){var f=done(id,s[0]);return'<button class="stp6'+(nx===s?' cur':'')+(f?' f':'')+'" type="button" data-s="'+s[0]+'" aria-label="'+s[1]+(f?', 했어요':'')+'">'+svg(s[3])+'<b>'+s[2]+'</b>'+(f?'<i>'+I.ok+'</i>':'')+'</button>'}).join('')+'</div><button class="primary" id="nx" type="button">'+(nx?nx[1]:'다음 도시로')+'</button></div>','city bleed');
+ $('#bk').onclick=learn;$$('[data-st]').forEach(function(b){b.onclick=function(){story(id,b.dataset.st,function(){city(id)})}});
  function run1(k){FX('tap');tune(id,.6);RUN[k](id)}
- $$('[data-s]').forEach(function(b){b.onclick=function(){run1(b.dataset.s)}});$('#nx').onclick=function(){if(nx)run1(nx[0]);else{sel=nextCity()||null;home()}};
+ $$('[data-s]').forEach(function(b){b.onclick=function(){run1(b.dataset.s)}});$('#nx').onclick=function(){if(nx)run1(nx[0]);else{sel=nextCity()||null;learn()}};
 }
 function head(){return'<div class="gtop"><button class="icon" id="q" type="button" aria-label="그만하기">'+I.x+'</button><div class="line"><i id="pg"></i></div><span class="count" id="ct"></span></div>'}
 function prog(n,t){var p=$('#pg');if(p)p.style.width=(t?n/t*100:0)+'%';var k=$('#ct');if(k)k.textContent=n+' / '+t}
@@ -223,7 +256,7 @@ function seal(c){return'<div class="seal'+(nstep(c.id)===6?' gold':'')+'" lang="
 function stampShow(id,x){var c=BY[id],s=tale(id),all=!nextCity()&&!S.outro;
  show('<h2 class="hph ce">왕 할머니께 보내는 엽서</h2><div class="fitb post"><div class="fi"><div class="card"><div class="cpic2">'+pic(id)+'<div class="cbdg">'+dg('bob')+'</div></div><div class="ctext">'+hzpy(esc(c.hero[0]),c.hero[1])+'<p>'+s.bye+'</p>'+say(c.hero[0])+'</div>'+seal(c)+'</div><p class="lead ce">'+(x?'막혔던 덩어리도 다시 만나 끝까지 익혔어요.':'한 번에 모두 툭! 나왔어요.')+'</p><div class="nextb"><span class="gname">이야기</span>'+(all?'도장이 모두 모였어요! 할머니가 기다리고 계세요.':s.next)+'</div></div></div><button class="primary" id="a" type="button">'+(all?'할머니 댁으로 돌아가기':'1초 툭! 하고 가기')+'</button>'+(all?'':'<button class="secondary" id="b" type="button">지도로</button>'),'stp');
  var t=setTimeout(function(){$('.card .seal').classList.add('hit');FX('stamp')},450),t2=setTimeout(function(){SAY(c.hero[0],{btn:$('.card .say')})},1300);view=function(){clearTimeout(t);clearTimeout(t2)};
- $('#a').onclick=function(){if(all)ending();else flash(id)};if($('#b'))$('#b').onclick=function(){sel=nextCity();home()}}
+ $('#a').onclick=function(){if(all)ending();else flash(id)};if($('#b'))$('#b').onclick=function(){sel=nextCity();learn()}}
 function ending(){show('<div class="full"><div class="map" id="map"></div><div class="gbub" data-who="n"><span class="gname">이야기</span><span>도장으로 가득한 지도를 안고, 덩이는 <b>할머니 댁</b>으로 날아갔어요.</span></div></div>','bleed');var mv=MapView($('#map'),{still:true}),from=S.loc,t=0;mv.mark({stamps:S.stamps});view=function(){mv.finish();clearTimeout(t)};
  function fin(){story('outro','a',function(){S.outro=true;S.loc='home';save();stampBook()})}if(!kmOf(from,'home')){mv.put('home');mv.jump('home',1.6);t=setTimeout(fin,1800)}else{mv.jump(from,1);mv.travel(from,'home','plane',null,function(){t=setTimeout(fin,900)})}}
 /* 1초 툭 */
@@ -236,18 +269,18 @@ function flash(id){var c=BY[id],Q=shuf(c.flash.map(function(_,i){return i})),t=Q
 RUN={meet:meet,grow:grow,talk:talk,mine:mine,quiz:quiz,flash:flash};
 
 /* ---------- 도장첩 · 덩어리장 · 다시 만나기 ---------- */
-function stampBook(){BGM.set(MAPSONGS);var n=Object.keys(S.stamps).length;show(top()+'<div class="hrow"><h2 class="hph">도장첩</h2><span class="cnt"><b>'+n+'</b> / '+N+'</span>'+(S.outro?'<button class="gchip" type="button" id="ou">'+I.play+'마지막 이야기</button>':'')+'</div><div class="pgh" id="pg1"></div>'+tabs('stamp'));
+function stampBook(){BGM.set(MAPSONGS);var n=Object.keys(S.stamps).length;trip='stamp';show(top()+seg2('stamp')+'<div class="hrow"><h2 class="hph">모은 도장</h2><span class="cnt"><b>'+n+'</b> / '+N+'</span>'+(S.outro?'<button class="gchip" type="button" id="ou">'+I.play+'마지막 이야기</button>':'')+'</div><div class="pgh" id="pg1"></div>'+tabs('trip'));
  var L=C.map(function(c){var t=S.stamps[c.id];return'<button type="button" class="scell" data-c="'+c.id+'">'+(t?seal(c):'<div class="seal off" lang="zh-CN"><span class="n'+c.hz.length+'">'+c.hz+'</span></div>')+'<b>'+c.ko+'</b></button>'});L.push('<div class="scell soon"><div class="seal off">＋</div><b>새 도시 준비 중</b></div>');
  pager($('#pg1'),L,app.clientWidth>600?4:3,122,Math.max(0,C.indexOf(BY[S.loc])));
- $('#pg1').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;sel=b.dataset.c;if(S.seen[sel]&&S.loc===sel)city(sel);else home()});if($('#ou'))$('#ou').onclick=function(){story('outro','a',stampBook)}}
+ $('#pg1').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;go1(b.dataset.c)});if($('#ou'))$('#ou').onclick=function(){story('outro','a',stampBook)}}
 var bookC=null,hide=false;
 function row(z,p,k,npc){return'<div class="wrow">'+say(z,npc,1)+'<div class="wz">'+(p?hzpy(esc(z),p):'<span class="hz" lang="zh-CN">'+esc(z)+'</span>')+'</div><span class="ko">'+esc(k)+'</span></div>'}
 function chunkBook(){bookC=bookC||(BY[S.loc]?S.loc:C[0].id);var c=BY[bookC],i=C.indexOf(c),L=c.words.map(function(w){return row(w[1],w[2],w[3])}).concat((S.mine[bookC]||[]).map(function(m){return row(m[0],'',m[1]||'내가 만든 문장')}));
- show(top()+'<div class="hrow"><button class="icon" type="button" data-b="-1" aria-label="앞 도시"'+(i?'':' disabled')+'>'+I.back+'</button><h2 class="hph ce">'+c.ko+' 덩어리장</h2><button class="icon fwd" type="button" data-b="1" aria-label="다음 도시"'+(i<N-1?'':' disabled')+'>'+I.back+'</button></div><div class="pgh'+(hide?' hid':'')+'" id="pg1"></div><button class="secondary sm" id="hd" type="button" aria-pressed="'+hide+'">'+(hide?'중국어 보이기':'중국어 가리고 말해 보기')+'</button>'+tabs('book'));
+ trip='book';show(top()+seg2('book')+'<div class="hrow"><button class="icon" type="button" data-b="-1" aria-label="앞 도시"'+(i?'':' disabled')+'>'+I.back+'</button><h2 class="hph ce">'+c.ko+' 덩어리장</h2><button class="icon fwd" type="button" data-b="1" aria-label="다음 도시"'+(i<N-1?'':' disabled')+'>'+I.back+'</button></div><div class="pgh'+(hide?' hid':'')+'" id="pg1"></div><button class="secondary sm" id="hd" type="button" aria-pressed="'+hide+'">'+(hide?'중국어 보이기':'중국어 가리고 말해 보기')+'</button>'+tabs('trip'));
  pager($('#pg1'),L,1,86);
  $$('[data-b]').forEach(function(b){b.onclick=function(){bookC=C[i+ +b.dataset.b].id;chunkBook()}});$('#hd').onclick=function(){hide=!hide;chunkBook()};$('#pg1').addEventListener('click',function(e){var r=e.target.closest('.hid .wrow');if(r)r.classList.toggle('see')})}
 function again(){var K=Object.keys(S.miss).filter(function(k){return build(k)});
- show(top()+'<div class="hrow"><h2 class="hph">다시 만나기</h2><span class="cnt"><b>'+K.length+'</b>개</span></div>'+(K.length?'<p class="lead">틀려도 괜찮습니다. 다만, 익히지 못한 채 넘어가지는 않습니다.</p><div class="pgh" id="pg1"></div><button class="primary" id="go" type="button">'+Math.min(10,K.length)+'문제 다시 만나기</button>':'<div class="empty">'+dg('bob')+'<b>지금은 다시 만날 문제가 없어요</b><p>퀴즈에서 막힌 덩어리가 여기 모여요. 다시 만나서 맞히면 저절로 사라져요.</p></div>')+tabs('again'));
+ show(top()+'<div class="hrow"><button class="icon" type="button" data-tab="learn" aria-label="배우기로">'+I.back+'</button><h2 class="hph">다시 만나기</h2><span class="cnt"><b>'+K.length+'</b>개</span></div>'+(K.length?'<p class="lead">틀려도 괜찮습니다. 다만, 익히지 못한 채 넘어가지는 않습니다.</p><div class="pgh" id="pg1"></div><button class="primary" id="go" type="button">'+Math.min(10,K.length)+'문제 다시 만나기</button>':'<div class="empty">'+dg('bob')+'<b>지금은 다시 만날 문제가 없어요</b><p>퀴즈에서 막힌 덩어리가 여기 모여요. 다시 만나서 맞히면 저절로 사라져요.</p></div>')+tabs('learn'));
  if(K.length){pager($('#pg1'),K.map(function(k){var q=build(k);return row(q.hz,q.py,q.c.ko+' · '+q.ko,q.npc)}),1,96);$('#go').onclick=function(){run(shuf(K).slice(0,10),{quit:again_,end:again_})}}}
 function again_(){again()}
 /* ---------- 메뉴 ---------- */
