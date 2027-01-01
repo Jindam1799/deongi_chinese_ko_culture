@@ -49,3 +49,7 @@ Azure 세 목소리를 써요. 덩이와 낱말은 샤오샤오, 여자와 왕 �
 - `config.js`의 `voiceApp`을 `'audio'`로 바꾸고, 출시할 때 `index.html`의 `noindex` 줄을 지워요.
 
 © 2026 JINDAM LANGUAGE LAB (WONJU). 자세한 내용은 [LICENSE](LICENSE).
+
+## 글씨체
+한글은 나눔스퀘어라운드(`fonts/round-*.woff2`), 한자는 문카이 GB(`fonts/kai-*.woff2`), 병음과 숫자는 Nunito. 모두 OFL(`fonts/OFL-*.txt`).
+새 한자가 생기면 `python3 tools/fonts.py <나눔스퀘어라운드 폴더> <LXGWWenKaiGB-Medium.ttf>` 를 다시 돌리기.
