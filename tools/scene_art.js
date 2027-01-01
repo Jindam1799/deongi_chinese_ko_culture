@@ -446,14 +446,14 @@ var NP={u:['nai','d'],guilin:['kiz','g',{ust:'#3f8fb0'}],zhangjiajie:['gezgin2',
 function wrap(vb,v,w,h){return M.murekkep(M.ince('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+vb+'"><defs>'+DEFS+'</defs>'+v+'</svg>'),1)}
 function mix(c,t,k){var a=parseInt(c.slice(1),16),b=parseInt(t.slice(1),16);return'#'+[16,8,0].map(function(s){var u=a>>s&255,v=b>>s&255;return('0'+Math.round(u+(v-u)*k).toString(16)).slice(-2)}).join('')}
 // 성 지도 그림 (tools/prov_art.js)
-var PV=PROVART({P:P,N:N,D:D,O:O,E:E,G:G,Z:Z,R:R,X:X,rep:rep,g_:g_,B:B,SP:SP,SM:SM,K:K,pine:pine,bamboo:bamboo,karst:karst,cloud:cloud,H:HH,pil:pil,war:war,hside:hside,hat:hat,sky:sky,haze:haze,fore:fore,leaves:leaves,mix:mix});for(var wk in PV.W)S[wk]=PV.W[wk];
-var PDK=[];for(var dk in PV.C)PV.C[dk].forEach(function(_,i){PDK.push(dk+(i+1))});
+var PV=PROVART({ICO:I,P:P,N:N,D:D,O:O,E:E,G:G,Z:Z,R:R,X:X,rep:rep,g_:g_,B:B,SP:SP,SM:SM,K:K,pine:pine,bamboo:bamboo,karst:karst,cloud:cloud,H:HH,pil:pil,war:war,hside:hside,hat:hat,sky:sky,haze:haze,fore:fore,leaves:leaves,mix:mix});for(var wk in PV.W)S[wk]=PV.W[wk];
+var PDK=[];for(var dk in PV.C)PV.C[dk].forEach(function(_,i){PDK.push(dk+(i+1))});for(var yk in PV.Y)PDK.push(yk+'0');
 window.ART={scenes:Object.keys(S),icons:Object.keys(I),npcs:Object.keys(NP),sprites:Object.keys(SP),
  scene:function(k){DEFS='';var v=S[k]()+(DET[k]?DET[k]():'');return wrap('275 0 450 900',v,900,1800)},
  icon:function(k){DEFS='';var v=I[k]();return wrap('-100 -178 200 190',v,300,285)},
  sprite:function(k){DEFS='';var q=SP[k],b=q[0],n=q[2]||1,z=n>1?2.600:3.200;return wrap(b[0]+' '+b[1]+' '+b[2]*n+' '+b[3],n>1?rep(n,function(i){return'<svg x="'+(b[0]+i*b[2])+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" viewBox="'+b.join(' ')+'">'+q[1](i)+'</svg>'}):q[1](),b[2]*n*z,b[3]*z)},
  box:function(k){return SP[k][2]?SP[k][0].concat(SP[k][2]):SP[k][0]},
- pics:PDK,pic:function(k){DEFS='';var v=PV.C[k.slice(0,2)][k.slice(2)-1]();return wrap('0 0 200 150',v,800,600)},
+ pics:PDK,pic:function(k){DEFS='';var v=k[2]==='0'?PV.Y[k.slice(0,2)]():PV.C[k.slice(0,2)][k.slice(2)-1]();return wrap('0 0 200 150',v,800,600)},
  provs:Object.keys(PV.I),prov:function(k){DEFS='';var v=PV.I[k]();return wrap('-100 -178 200 190',v,300,285)},
  fronts:Object.keys(F),front:function(k){DEFS='';return wrap('275 0 450 900',F[k](),900,1800)},
  npc:function(k){DEFS='';var q=NP[k];return wrap('-48 -128 96 134',K(q[0],0,0,1,q[1],q[2]),288,402)}};
